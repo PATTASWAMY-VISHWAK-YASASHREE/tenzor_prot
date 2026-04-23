@@ -104,6 +104,7 @@ All governed services reuse `services/common/governance.py`, which provides:
 |-- infra/                 # Runtime policies and guardrails
 |-- tests/                 # Pytest suite for contracts, services, governance
 |-- scripts/               # PowerShell setup and verification helpers
+|-- skills/                # Repo-local Codex skills
 |-- docs/
 |   |-- architecture/      # System diagrams and ADRs
 |   |-- sprints/           # Sprint boards and roadmap execution state
@@ -226,6 +227,8 @@ The same quality gates expected locally are enforced in CI:
 <details>
 <summary><strong>Open the detailed project map</strong></summary>
 
+- `docs/roadmap-dashboard.md`
+- `plan/architecture-global-roadmap-1.md`
 - `docs/architecture/system-and-key-architecture-diagrams.md`
 - `docs/architecture/ADR-001-sprint-0-foundation-boundary.md`
 - `docs/sprints/sprint-0.md`
