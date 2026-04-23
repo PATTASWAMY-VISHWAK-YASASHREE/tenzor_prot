@@ -1,0 +1,25 @@
+Source: github_repo tool follow-up queries (workflow hardening + security automation)
+Date: 2026-04-23
+
+Follow-up focus areas:
+- Code scanning and SARIF ecosystem expectations
+- Dependency automation patterns
+- Secret scanning in PR workflows
+- Release pipeline structure (verify -> package -> publish)
+
+Applied hardening checklist:
+[x] Added explicit `permissions` in all workflows.
+[x] Added `persist-credentials: false` for checkout steps.
+[x] Added pip dependency caching in Python-heavy jobs.
+[x] Added artifact upload for test report visibility.
+[x] Added CodeQL scheduled scan cadence.
+[x] Added Dependabot grouping strategy for maintainability.
+[x] Added PR-level secret scan with pinned TruffleHog action hash.
+
+Implementation files:
+- .github/workflows/quality-gates.yml
+- .github/workflows/codeql-analysis.yml
+- .github/workflows/dependency-review.yml
+- .github/workflows/secret-scan.yml
+- .github/workflows/release-artifacts.yml
+- .github/dependabot.yml

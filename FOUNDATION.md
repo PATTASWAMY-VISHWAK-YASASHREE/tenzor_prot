@@ -39,3 +39,35 @@ This split keeps setup fast while allowing AI modules to be added on demand.
 ## Security note
 
 `.env` was created with placeholders only. Replace all `CHANGE_ME` values before connecting real services.
+
+## Branch protection matrix for `main` (GitHub)
+
+To make merge policy immediately enforceable for the new CI/CD setup, use the following baseline:
+
+| Control | Recommended value | Why |
+|---|---|---|
+| Require pull request before merge | Enabled | Prevent direct pushes and enforce review flow |
+| Required approving reviews | `1` | Minimal but effective peer review gate |
+| Dismiss stale approvals when new commits are pushed | Enabled | Avoid stale approvals after code changes |
+| Require review conversation resolution | Enabled | Ensure review feedback is fully addressed |
+| Require branches to be up to date before merging | Enabled | Enforce merge-on-green from latest base |
+| Block force pushes | Enabled | Preserve auditability and history integrity |
+| Block deletions on protected branch | Enabled | Prevent accidental branch removal |
+
+### Required status checks (match current workflows)
+
+| Workflow | Required check context |
+|---|---|
+| `quality-gates` | `Quality gate status` |
+| `codeql-analysis` | `Analyze (python)` |
+| `dependency-review` | `Dependency review` |
+| `secret-scan` | `Secret scan (TruffleHog)` |
+
+### Enforce with repository artifacts
+
+- Ruleset template: `.github/rulesets/main-branch-protection.json`
+- Apply script: `scripts/apply_main_branch_ruleset.ps1`
+
+```powershell
+.\scripts\apply_main_branch_ruleset.ps1 -Owner "PATTASWAMY-VISHWAK-YASASHREE" -Repository "tenzor_prot"
+```

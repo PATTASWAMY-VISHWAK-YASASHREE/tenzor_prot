@@ -70,6 +70,10 @@ Workspace: c:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor
    - File: `mcp_tool_output\terminal_026_fresh_device_code.txt`
 33. Terminal validation - llm_gateway auth fallback focused tests
    - File: `mcp_tool_output\terminal_027_llm_gateway_auth_fallback_tests.txt`
+34. GitHub repository research - CI/CD and DevSecOps OSS pipeline pattern extraction
+   - File: `mcp_tool_output\fetch_028_ci_cd_oss_pipeline_research.txt`
+35. GitHub repository research - workflow hardening follow-up synthesis
+   - File: `mcp_tool_output\fetch_029_ci_cd_workflow_snippets_followup.txt`
 
 ## Notes
 - Only official/open-source sources were used for skill installation and docs reference.

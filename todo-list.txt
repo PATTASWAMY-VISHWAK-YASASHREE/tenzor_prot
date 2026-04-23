@@ -1,3 +1,55 @@
+# Active Task: Main-Branch Protection Matrix + Enforcement (2026-04-24)
+
+## 1) Analysis phase
+- [x] Confirm current workflow check names that should be enforced at merge time.
+- [x] Confirm no existing branch-protection artifact exists in repo for direct reuse.
+
+## 2) Planning phase
+- [x] Route through official CI/CD rollout skills and align policy controls to workflow contexts.
+- [x] Define minimal, enforceable baseline (PR required, approvals, stale dismissal, thread resolution, strict status checks, no force-push, no delete).
+
+## 3) Implementation phase
+- [x] Add ruleset JSON template at `.github/rulesets/main-branch-protection.json`.
+- [x] Add PowerShell automation script `scripts/apply_main_branch_ruleset.ps1` to create/update the ruleset via `gh api`.
+- [x] Add branch-protection matrix documentation in `docs/skills/branch-protection-matrix-2026-04-24.md`.
+- [x] Update `FOUNDATION.md` with an at-a-glance branch-protection section and run command.
+
+## 4) Validation phase
+- [x] Verify script and JSON paths are consistent by static inspection.
+- [x] Live execution blocked in-chat (terminal execution tool unavailable); provide runnable PowerShell commands.
+
+## 5) Documentation phase
+- [x] Append official-skill evidence row in `docs/skills/skills-usage-audit-plan.md`.
+
+# Active Task: GitHub CI/CD + DevSecOps Pipelines (2026-04-23)
+
+## 1) Analysis phase
+- [x] Re-read repo baseline (`README.md`, `pyproject.toml`, existing `.github/workflows/quality-gates.yml`).
+- [x] Confirm current command contract for lint/type/test/security gates.
+- [x] Confirm repo maturity: no deployment manifests present; release-artifact CD is the correct near-term target.
+
+## 2) Research phase
+- [x] Review OSS GitHub Actions patterns across large projects and extract reusable workflow hardening patterns.
+- [x] Load required official skills for CI/CD, rollout, and security (`create-github-action-workflow-specification`, `devops-rollout-plan`, `codeql`, `dependabot`, `secret-scanning`, `create-implementation-plan`).
+- [x] Capture research evidence under `mcp_tool_output/` and index it in `outputs.txt`.
+
+## 3) Implementation phase
+- [x] Upgrade `.github/workflows/quality-gates.yml` with decomposition, permissions, concurrency, caching, and artifacts.
+- [x] Add `.github/workflows/codeql-analysis.yml` for scheduled and event-driven static security analysis.
+- [x] Add `.github/workflows/dependency-review.yml` for PR dependency policy checks.
+- [x] Add `.github/workflows/secret-scan.yml` for PR secret scanning.
+- [x] Add `.github/workflows/release-artifacts.yml` for verify → package → publish release flow.
+- [x] Add `.github/dependabot.yml` for grouped Python + GitHub Actions updates.
+
+## 4) Testing phase
+- [x] Validate workflow YAML structure by inspection after edits.
+- [x] Local execution of CI commands is blocked in-chat because terminal execution tools are unavailable in this session; prepared runnable PowerShell commands for local validation.
+
+## 5) Documentation phase
+- [x] Add implementation/research evidence document under `docs/skills/`.
+- [x] Append skills usage audit table with this task's official-skill routing evidence.
+- [x] Update `outputs.txt` with this session's internet/tool evidence entries.
+
 # Active Task: LLM Gateway Auth Fallback After Device Flow (2026-04-19)
 
 ## 1) Analysis phase

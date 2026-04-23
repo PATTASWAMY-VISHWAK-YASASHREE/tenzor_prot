@@ -1,0 +1,24 @@
+Source: github_repo tool queries (OSS workflow pattern mining)
+Date: 2026-04-23
+Task: Build GitHub-native CI/CD + DevSecOps pipelines for Tenzor using top OSS repo patterns.
+
+Repositories queried (representative set):
+- python/cpython
+- pydantic/pydantic
+- apache/airflow
+- django/django
+- astral-sh/ruff
+- kubernetes/kubernetes
+
+Key recurring patterns extracted:
+1) Keep CI checks split by concern (lint/type/test/security) for isolation and faster feedback.
+2) Use explicit least-privilege workflow permissions.
+3) Add workflow-level concurrency groups to cancel stale runs.
+4) Use dependency policy gates (dependency review + audit tools).
+5) Add scheduled security scanning (CodeQL) beyond PR/push triggers.
+6) Gate release publication behind full quality and security verification.
+
+Adaptation decisions for this repo:
+- Keep Python version at 3.12 to match project baseline.
+- Preserve canonical command contract from README and AGENTS.
+- Add release artifact CD rather than infra deploy (no deployment manifests currently in repo).
