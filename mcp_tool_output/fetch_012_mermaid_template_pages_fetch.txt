@@ -1,0 +1,24 @@
+# Mermaid Template Pages Fetch (2026-04-18)
+
+## URLs fetched
+1. https://www.mermaidonline.live/templates
+2. https://modern-mermaid.live/examples/
+3. https://mermaid.ai/open-source/syntax/architecture.html
+4. https://mermaid.js.org/syntax/flowchart.html
+
+## Key extracted patterns
+- Presentation-friendly composition:
+  - Distinct grouped areas (subgraphs/lane blocks)
+  - Main narrative flow plus support blocks
+  - Value-oriented labels
+- Visual hierarchy:
+  - Mixed shapes (stadium, diamond, cylinder, asymmetry, etc.)
+  - Labeled edges for decision branches
+  - Dashed lines for exception/manual review paths
+- Architecture syntax options:
+  - `architecture-beta` supports cloud/resource icon model
+  - group/service/edge/junction primitives for clean architecture storytelling
+- Flowchart styling support:
+  - `classDef` for reusable color systems
+  - `linkStyle` for selective line emphasis
+  - broad node shape support for non-plain visual language

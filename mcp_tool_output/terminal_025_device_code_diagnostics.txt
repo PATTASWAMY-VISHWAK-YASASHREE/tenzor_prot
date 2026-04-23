@@ -1,0 +1,28 @@
+Session date: 2026-04-19
+Purpose: Diagnose why user did not see a GitHub device code when running bootstrap script.
+
+Command 1 (direct endpoint probe):
+- POST https://github.com/login/device/code with client_id=Iv23liuVgYbLZwlARzsi
+
+Observed response:
+{
+  "device_code": "ef29195fccd81024cf374dbb3edd427128e8ca41",
+  "user_code": "02C7-69E7",
+  "verification_uri": "https://github.com/login/device",
+  "expires_in": 899,
+  "interval": 5
+}
+
+Command 2 (script execution probe):
+- .\scripts\bootstrap_github_app_device_token.ps1 -ClientId "Iv23liuVgYbLZwlARzsi"
+
+Observed output (before polling timeout):
+- Requesting device/user code for GitHub App client ID...
+- Authorize this app in your browser:
+  - URL : https://github.com/login/device
+  - Code: 1B81-83F5
+- Opening browser...
+
+Conclusion:
+- Device code generation is functioning for the supplied Client ID.
+- Script output now confirms code visibility and browser launch path.

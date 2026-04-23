@@ -1,0 +1,61 @@
+# Fetch Output 003 - Technical Spike Recursive Docs
+
+Date: 2026-04-17
+Purpose: Gather production-hardening recommendations for Sprint 1 architecture decisions.
+
+## URLs fetched
+- https://docs.daily.co/guides/controlling-who-joins-a-meeting
+- https://docs.daily.co/reference/rest-api/meeting-tokens/create-meeting-token
+- https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning
+- https://docs.temporal.io/production-deployment/worker-deployments/deploy-workers-to-aws-eks
+- https://istio.io/latest/docs/ops/best-practices/security/
+- https://istio.io/latest/docs/ops/best-practices/observability/
+- https://docs.langchain.com/oss/python/langgraph/persistence
+- https://mlflow.org/docs/latest/self-hosting/security/network/
+- https://www.openpolicyagent.org/docs/latest/management-bundles
+- https://www.openpolicyagent.org/docs/latest/security
+
+## Key extracted findings
+
+### Daily
+- Meeting tokens should include `room_name` for access control scope.
+- Add token expiration (`exp`) and optionally `nbf`.
+- Keep token generation server-side only; avoid exposing API keys.
+- Token options can override room behavior (e.g., ejection controls, recording, permissions).
+
+### Temporal
+- Worker Versioning supports blue-green/rainbow deployments and controlled rollout/ramp.
+- Rolling deploy strategy is documented as incompatible with Worker Versioning.
+- Use Pinned vs Auto-Upgrade based on workflow runtime and deployment frequency.
+- EKS quick launch emphasizes env-driven worker config + Kubernetes ConfigMap/Secret separation.
+
+### Istio
+- Security best practices: migrate permissive mTLS to strict, apply default-deny authorization, test path normalization.
+- Defense in depth: pair service mesh policy with Kubernetes NetworkPolicy and egress gateway controls.
+- Observability best practices: use Prometheus recording rules + hierarchical federation to reduce cardinality.
+
+### LangGraph
+- Persistence/checkpointing is required for interrupts/HITL, time travel, and fault-tolerant resume.
+- `thread_id` is required for checkpoint retrieval and continuation.
+- Production guidance favors persistent checkpoint stores (e.g., Postgres-based integrations) over in-memory.
+- Encryption option available via `LANGGRAPH_AES_KEY` in supported serializer flows.
+
+### MLflow
+- FastAPI-based server (uvicorn path) includes network security middleware in modern versions.
+- Configure allowed hosts, CORS origins, and X-Frame-Options for production.
+- Avoid disabling security middleware unless protection is guaranteed by upstream gateway/proxy.
+
+### OPA
+- Bundle distribution supports ETag caching and optional long polling.
+- Signed bundles and key-based verification are available.
+- Scoped bundle roots, persistence, and status reporting improve safe rollout behavior.
+- Security hardening covers TLS, authentication/authorization flags, localhost binding, and diagnostic listener separation.
+
+## Follow-on links discovered and used implicitly in extracted content
+- OPA bundle signing / delta bundle / OCI sections under management-bundles page
+- Istio authz normalization references under security best-practices page
+- Temporal deployment strategy, pinning migration, and drainage status sections under worker-versioning page
+
+## Notes
+- Results were extracted from official documentation pages only.
+- Output condensed for repository logging; primary synthesis captured in spike document.

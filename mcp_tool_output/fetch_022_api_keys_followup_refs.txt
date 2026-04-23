@@ -1,0 +1,13 @@
+Session date: 2026-04-19
+Purpose: Confirm direct token-generation entry links for GitHub and endpoint guidance for Azure OpenAI.
+
+Fetched URLs:
+- https://github.com/settings/personal-access-tokens/new
+- https://github.com/settings/developers
+- https://github.com/login/device
+- https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/switching-endpoints
+
+Key findings:
+- GitHub PAT creation and developer settings pages are valid direct entry points (require authentication).
+- GitHub device-flow verification URL is valid for user-code authorization.
+- Azure OpenAI switching-endpoints doc explicitly distinguishes OPENAI_API_KEY vs AZURE_OPENAI_API_KEY auth patterns.

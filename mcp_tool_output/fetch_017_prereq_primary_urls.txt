@@ -1,0 +1,14 @@
+Web fetch evidence (Phase 2E prerequisites)
+Date: 2026-04-19
+Sources:
+1) https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow
+2) https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+3) https://code.visualstudio.com/docs/setup/network
+4) https://code.visualstudio.com/docs/editor/vscode-web
+
+Key extracted constraints used for implementation:
+- Device flow requires respecting server-provided polling interval (default practical floor 5s in docs), with slow_down requiring increased wait.
+- Device-flow polling must continue only for pending states; terminal errors (expired/access_denied/etc.) should stop polling.
+- Browser-based editors (github.dev/vscode.dev) run in sandbox with local-storage persistence caveats.
+- Firewall/proxy environments require explicit allow-list hostnames (e.g., *.vscode-cdn.net, update.code.visualstudio.com, api.github.com).
+- Proxy support and TLS/SSL trust chain behavior are explicit operational prerequisites.

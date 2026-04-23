@@ -1,0 +1,17 @@
+Session date: 2026-04-19
+Purpose: Resolve Daily and CIBIL API-access entry points.
+
+Fetched URLs:
+- https://www.daily.co/docs (redirected to https://docs.daily.co/)
+- https://docs.daily.co/
+- https://docs.daily.co/reference
+- https://docs.daily.co/reference/rest-api/rooms
+- https://dashboard.daily.co/
+- https://www.transunioncibil.com/
+- https://www.transunioncibil.com/contact-us
+
+Key findings:
+- Daily dashboard login/sign-up page is the operational entry point for account/API management.
+- Daily docs consistently point to REST API usage and dashboard access.
+- A direct Daily URL attempted earlier returned 404 and was replaced with valid docs pages.
+- TransUnion CIBIL public pages provide contact/member onboarding paths rather than open self-service API key issuance.

@@ -1,0 +1,37 @@
+# Fetch 007 — Istio dry-run + advisory, Temporal Worker Controller, patching, LangGraph integrations
+
+Date: 2026-04-17
+Sources:
+- https://istio.io/latest/docs/tasks/security/authorization/authz-dry-run/
+- https://istio.io/latest/news/security/istio-security-2021-004/
+- https://docs.temporal.io/production-deployment/worker-deployments/kubernetes-controller
+- https://docs.temporal.io/patching
+- https://docs.langchain.com/oss/python/integrations/checkpointers/index
+
+## Key findings
+1. Istio policy dry-run (alpha)
+   - `istio.io/dry-run: "true"` enables shadow evaluation before enforcement.
+   - Validate via proxy logs, Prometheus dry-run metrics, and Zipkin trace tags.
+   - Keep dry-run in place with production-like traffic before switching to enforce.
+
+2. Istio advisory ISTIO-SECURITY-2021-004
+   - mTLS-only source fields may behave unexpectedly under plaintext traffic.
+   - Preferred fix: STRICT mTLS before using these fields.
+   - Alternative: explicitly allow non-empty namespaces or deny empty namespace cases.
+
+3. Temporal Worker Controller on Kubernetes
+   - Automates rainbow-style versioned rollouts and lifecycle cleanup.
+   - Supports Manual/AllAtOnce/Progressive strategies with optional gate workflow.
+   - Recommended for versioned workers; aligns autoscaling with version lifecycle.
+
+4. Temporal patching semantics
+   - Use patch markers for deterministic evolution when not using pinning.
+   - Critical recommendation: place newest `patched()` branch first.
+   - Replay caveats can cause false assumptions if patch marker ordering is wrong.
+
+5. LangGraph checkpointer ecosystem
+   - Available providers include Postgres, Redis, MongoDB, DynamoDB/Valkey (integration-specific).
+   - Reinforces production shift away from in-memory persistence.
+
+## Spike implication
+- Require dry-run and telemetry evidence before authz enforcement changes; prefer Worker Controller + versioned rollout model for Temporal on Kubernetes.

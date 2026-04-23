@@ -1,0 +1,77 @@
+# External / Internet Interaction Output Log
+
+Session date: 2026-04-17
+Workspace: c:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor
+
+## Logged interactions
+1. Web fetch - skills catalog and awesome-copilot skills listing
+   - File: `mcp_tool_output\fetch_001_skills_catalog.txt`
+2. Web fetch - official publishers + GitHub CLI skill command docs
+   - File: `mcp_tool_output\fetch_002_official_and_gh_skill.txt`
+3. Terminal online install - official skills via `npx skills`
+   - File: `mcp_tool_output\terminal_001_skills_install.txt`
+4. Terminal online install - Python dependencies via pip
+   - File: `mcp_tool_output\terminal_002_python_setup_install.txt`
+5. Web fetch - technical spike recursive official docs research
+   - File: `mcp_tool_output\fetch_003_spike_recursive_docs.txt`
+6. Web fetch - OPA bundles and security deep-dive
+   - File: `mcp_tool_output\fetch_004_opa_bundles_security.txt`
+7. Web fetch - Temporal worker versioning and LangGraph persistence
+   - File: `mcp_tool_output\fetch_005_temporal_langgraph_core.txt`
+8. Web fetch - Istio mTLS/authz migration references
+   - File: `mcp_tool_output\fetch_006_istio_mtls_authz.txt`
+9. Web fetch - rollout caveats and tooling (Istio dry-run/advisory, Temporal controller, patching, LangGraph integrations)
+   - File: `mcp_tool_output\fetch_007_rollout_caveats_and_tools.txt`
+10. Web fetch - OPA status/monitoring/config for rollout gates
+    - File: `mcp_tool_output\fetch_008_opa_status_monitoring_config.txt`
+11. Web fetch - OPA configuration addendum notes
+    - File: `mcp_tool_output\fetch_009_opa_config_additional_notes.txt`
+12. Web fetch - official Copilot skill selection sources and criteria
+   - File: `mcp_tool_output\fetch_010_official_skills_selection.txt`
+13. Terminal online install - phase 2 official skills install batch
+   - File: `mcp_tool_output\terminal_003_skills_install_phase2.txt`
+14. Web search - Mermaid presentation template discovery
+   - File: `mcp_tool_output\fetch_011_websearch_mermaid_template_results.txt`
+15. Web fetch - Mermaid template gallery and architecture/flowchart docs
+   - File: `mcp_tool_output\fetch_012_mermaid_template_pages_fetch.txt`
+16. Web fetch - Mermaid theming and examples references
+   - File: `mcp_tool_output\fetch_013_mermaid_theming_examples_fetch.txt`
+17. Terminal validation - Sprint 1 continuation (quality + session API baseline)
+   - File: `mcp_tool_output\terminal_007_sprint1_resume_quality_and_session_api.txt`
+18. Web fetch - Phase 2 kickoff references (GitHub device flow, vscode/github.dev context, pi-mono auth/proxy files)
+   - File: `mcp_tool_output\fetch_014_phase2_start_urls.txt`
+19. Web fetch - Recursive raw-source extraction for auth locking and Copilot token/base URL patterns
+   - File: `mcp_tool_output\fetch_015_phase2_start_raw_sources.txt`
+20. Web fetch - Phase 2B auth lifecycle references (device flow + copilot token + lock-refresh patterns)
+   - File: `mcp_tool_output\fetch_016_phase2b_auth_refs.txt`
+21. Web fetch - Prerequisite primary URL refresh (GitHub OAuth device flow, github.dev, VS Code network/web docs)
+   - File: `mcp_tool_output\fetch_017_prereq_primary_urls.txt`
+22. Web fetch - Recursive prerequisite links (github.dev firewall section + Chromium network settings)
+   - File: `mcp_tool_output\fetch_018_prereq_recursive_links.txt`
+23. Web fetch - RFC 8628 normative polling/error requirements (section 3.5)
+   - File: `mcp_tool_output\fetch_019_prereq_rfc8628_section35.txt`
+24. Terminal validation - Phase 2E focused llm_gateway tests (plus refactor re-check)
+   - File: `mcp_tool_output\terminal_021_phase2e_focused_tests.txt`
+25. Terminal validation - Phase 2E full suite regression runs
+   - File: `mcp_tool_output\terminal_022_phase2e_full_suite.txt`
+26. Web fetch - API key primary references (OpenAI, Azure OpenAI, GitHub OAuth, Vault)
+   - File: `mcp_tool_output\fetch_020_api_keys_primary_refs.txt`
+27. Web fetch - Daily/CIBIL access-entry references
+   - File: `mcp_tool_output\fetch_021_api_keys_daily_cibil_refs.txt`
+28. Web fetch - GitHub direct token links + Azure auth endpoint guidance
+   - File: `mcp_tool_output\fetch_022_api_keys_followup_refs.txt`
+29. Web fetch - GitHub device-flow reference refresh for temporary proxy-routing test setup
+   - File: `mcp_tool_output\fetch_023_temp_github_proxy_refs.txt`
+30. Web fetch - GitHub App URL + official user-token/device-flow bootstrap references
+   - File: `mcp_tool_output\fetch_024_github_app_token_bootstrap_refs.txt`
+31. Terminal diagnostics - GitHub device-code visibility troubleshooting
+   - File: `mcp_tool_output\terminal_025_device_code_diagnostics.txt`
+32. Terminal diagnostics - Fresh GitHub device-code generation
+   - File: `mcp_tool_output\terminal_026_fresh_device_code.txt`
+33. Terminal validation - llm_gateway auth fallback focused tests
+   - File: `mcp_tool_output\terminal_027_llm_gateway_auth_fallback_tests.txt`
+
+## Notes
+- Only official/open-source sources were used for skill installation and docs reference.
+- Installed skills source: `github/awesome-copilot` via Skills CLI.
+- Technical spike continuation artifacts (fetch_004 through fetch_009) capture official-doc findings used to update Sprint 1+ recommendations.

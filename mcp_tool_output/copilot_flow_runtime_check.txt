@@ -1,0 +1,254 @@
+# copilot-flow-runtime-check
+timestamp_epoch=1776602938
+Using FastAPI TestClient with X-API-Key header.
+
+## Scenario: deterministic
+env:
+{
+  "COPILOT_GITHUB_TOKEN": null,
+  "GH_TOKEN": null,
+  "GITHUB_TOKEN": null,
+  "LLM_AVAILABLE_MODELS": "gpt-4o",
+  "LLM_FALLBACK_MODELS": "gpt-4.1,gpt-4o",
+  "LLM_PREFERRED_MODEL": "gpt-5-mini",
+  "LLM_TEST_MODE": "deterministic"
+}
+provider_meta_status=200
+provider_meta_payload=
+{
+  "allowed_outbound_hosts": [],
+  "available_models": [
+    "gpt-4o"
+  ],
+  "copilot_base_url": null,
+  "copilot_base_url_allowed": true,
+  "copilot_refresh_required": false,
+  "copilot_token_source": null,
+  "copilot_token_ttl_seconds": null,
+  "custom_prompts_enabled": false,
+  "fallback_models": [
+    "gpt-4.1",
+    "gpt-4o"
+  ],
+  "mode": "deterministic",
+  "outbound_allowlist_enforced": false,
+  "preferred_model": "gpt-5-mini",
+  "prompt_policy_version": null,
+  "proxy_auth_configured": false,
+  "proxy_mode": "disabled",
+  "proxy_url": null,
+  "selected_layer": "base",
+  "selected_model": null,
+  "selection_reason": "deterministic_mode",
+  "strict_prompt_validation": false
+}
+classify_status=200
+classify_payload=
+{
+  "confidence": 0.7,
+  "label": "REVIEW",
+  "rationale": "default-fallback"
+}
+observed_key_fields=
+{
+  "classify_label": "REVIEW",
+  "classify_rationale": "default-fallback",
+  "classify_status": 200,
+  "copilot_refresh_required": false,
+  "copilot_token_source": null,
+  "copilot_token_ttl_seconds": null,
+  "mode": "deterministic",
+  "provider_meta_status": 200,
+  "scenario": "deterministic",
+  "selected_model": null,
+  "selection_reason": "deterministic_mode"
+}
+
+## Scenario: copilot_sdk_no_token
+env:
+{
+  "COPILOT_GITHUB_TOKEN": null,
+  "GH_TOKEN": null,
+  "GITHUB_TOKEN": null,
+  "LLM_AVAILABLE_MODELS": "gpt-4o",
+  "LLM_FALLBACK_MODELS": "gpt-4.1,gpt-4o",
+  "LLM_PREFERRED_MODEL": "gpt-5-mini",
+  "LLM_TEST_MODE": "copilot_sdk"
+}
+provider_meta_status=200
+provider_meta_payload=
+{
+  "allowed_outbound_hosts": [],
+  "available_models": [
+    "gpt-4o"
+  ],
+  "copilot_base_url": null,
+  "copilot_base_url_allowed": true,
+  "copilot_refresh_required": false,
+  "copilot_token_source": null,
+  "copilot_token_ttl_seconds": null,
+  "custom_prompts_enabled": false,
+  "fallback_models": [
+    "gpt-4.1",
+    "gpt-4o"
+  ],
+  "mode": "copilot_sdk",
+  "outbound_allowlist_enforced": false,
+  "preferred_model": "gpt-5-mini",
+  "prompt_policy_version": null,
+  "proxy_auth_configured": false,
+  "proxy_mode": "disabled",
+  "proxy_url": null,
+  "selected_layer": "base",
+  "selected_model": "gpt-4o",
+  "selection_reason": "preferred_model_unavailable_fallback",
+  "strict_prompt_validation": false
+}
+classify_status=200
+classify_payload=
+{
+  "confidence": 0.7,
+  "label": "REVIEW",
+  "rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback"
+}
+observed_key_fields=
+{
+  "classify_label": "REVIEW",
+  "classify_rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback",
+  "classify_status": 200,
+  "copilot_refresh_required": false,
+  "copilot_token_source": null,
+  "copilot_token_ttl_seconds": null,
+  "mode": "copilot_sdk",
+  "provider_meta_status": 200,
+  "scenario": "copilot_sdk_no_token",
+  "selected_model": "gpt-4o",
+  "selection_reason": "preferred_model_unavailable_fallback"
+}
+
+## Scenario: copilot_sdk_dummy_token
+env:
+{
+  "COPILOT_GITHUB_TOKEN": "<set>",
+  "GH_TOKEN": null,
+  "GITHUB_TOKEN": null,
+  "LLM_AVAILABLE_MODELS": "gpt-4o",
+  "LLM_FALLBACK_MODELS": "gpt-4.1,gpt-4o",
+  "LLM_PREFERRED_MODEL": "gpt-5-mini",
+  "LLM_TEST_MODE": "copilot_sdk"
+}
+provider_meta_status=200
+provider_meta_payload=
+{
+  "allowed_outbound_hosts": [],
+  "available_models": [
+    "gpt-4o"
+  ],
+  "copilot_base_url": "https://api.individual.githubcopilot.com",
+  "copilot_base_url_allowed": true,
+  "copilot_refresh_required": true,
+  "copilot_token_source": "COPILOT_GITHUB_TOKEN",
+  "copilot_token_ttl_seconds": 119,
+  "custom_prompts_enabled": false,
+  "fallback_models": [
+    "gpt-4.1",
+    "gpt-4o"
+  ],
+  "mode": "copilot_sdk",
+  "outbound_allowlist_enforced": false,
+  "preferred_model": "gpt-5-mini",
+  "prompt_policy_version": null,
+  "proxy_auth_configured": false,
+  "proxy_mode": "disabled",
+  "proxy_url": null,
+  "selected_layer": "base",
+  "selected_model": "gpt-4o",
+  "selection_reason": "preferred_model_unavailable_fallback",
+  "strict_prompt_validation": false
+}
+classify_status=200
+classify_payload=
+{
+  "confidence": 0.7,
+  "label": "REVIEW",
+  "rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback"
+}
+observed_key_fields=
+{
+  "classify_label": "REVIEW",
+  "classify_rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback",
+  "classify_status": 200,
+  "copilot_refresh_required": true,
+  "copilot_token_source": "COPILOT_GITHUB_TOKEN",
+  "copilot_token_ttl_seconds": 119,
+  "mode": "copilot_sdk",
+  "provider_meta_status": 200,
+  "scenario": "copilot_sdk_dummy_token",
+  "selected_model": "gpt-4o",
+  "selection_reason": "preferred_model_unavailable_fallback"
+}
+
+## Runtime instrumentation
+{
+  "device_flow_call_counts": {
+    "evaluate_poll_response": 0,
+    "normalize_device_flow_error": 0,
+    "resolve_next_poll_interval_seconds": 0,
+    "should_continue_polling": 0
+  },
+  "provider_call_counts": {
+    "copilot_provider_classify": 2,
+    "deterministic_provider_classify": 3
+  }
+}
+device_flow_invoked=False
+
+## Findings
+1) Deterministic mode keeps selected_model null and rationale unprefixed (pure deterministic behavior).
+2) copilot_sdk without token shows token_source/ttl as null and refresh_required false; classify returns deterministic fallback rationale via ProviderInvocationError path.
+3) copilot_sdk with dummy token shows token_source=COPILOT_GITHUB_TOKEN, ttl populated (~120s), refresh_required true, and copilot_sdk rationale prefix with selection metadata.
+4) Device-flow helper call counts stayed zero during provider-meta/classify runtime, so device-flow logic is not invoked on these request paths.
+5) Provider call counts show CopilotProvider.classify runs in copilot_sdk scenarios; DeterministicProvider.classify provides final labeling logic.
+
+summary_table=
+[
+  {
+    "classify_label": "REVIEW",
+    "classify_rationale": "default-fallback",
+    "classify_status": 200,
+    "copilot_refresh_required": false,
+    "copilot_token_source": null,
+    "copilot_token_ttl_seconds": null,
+    "mode": "deterministic",
+    "provider_meta_status": 200,
+    "scenario": "deterministic",
+    "selected_model": null,
+    "selection_reason": "deterministic_mode"
+  },
+  {
+    "classify_label": "REVIEW",
+    "classify_rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback",
+    "classify_status": 200,
+    "copilot_refresh_required": false,
+    "copilot_token_source": null,
+    "copilot_token_ttl_seconds": null,
+    "mode": "copilot_sdk",
+    "provider_meta_status": 200,
+    "scenario": "copilot_sdk_no_token",
+    "selected_model": "gpt-4o",
+    "selection_reason": "preferred_model_unavailable_fallback"
+  },
+  {
+    "classify_label": "REVIEW",
+    "classify_rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback",
+    "classify_status": 200,
+    "copilot_refresh_required": true,
+    "copilot_token_source": "COPILOT_GITHUB_TOKEN",
+    "copilot_token_ttl_seconds": 119,
+    "mode": "copilot_sdk",
+    "provider_meta_status": 200,
+    "scenario": "copilot_sdk_dummy_token",
+    "selected_model": "gpt-4o",
+    "selection_reason": "preferred_model_unavailable_fallback"
+  }
+]

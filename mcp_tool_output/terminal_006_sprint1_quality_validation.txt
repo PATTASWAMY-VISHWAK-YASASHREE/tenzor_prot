@@ -1,0 +1,25 @@
+Command:
+Set-Location "c:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor";
+.\.venv\Scripts\python.exe -m ruff check contracts services tests scripts;
+.\.venv\Scripts\python.exe -m mypy contracts services tests;
+.\.venv\Scripts\python.exe -m pytest -q;
+.\.venv\Scripts\python.exe -m bandit -q -r contracts services scripts;
+.\.venv\Scripts\python.exe -m pip_audit -r requirements.txt
+
+Result summary:
+- Ruff: All checks passed
+- MyPy: Success, no issues found in 23 source files
+- Pytest: 2 passed, 1 warning (pytest-asyncio deprecation warning from dependency)
+- Bandit: No issues reported
+- pip-audit: No known vulnerabilities found
+
+Follow-up sanity check:
+Command:
+Set-Location "c:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor";
+.\scripts\verify_setup.ps1;
+.\.venv\Scripts\python.exe -m pip check
+
+Result:
+- Core imports OK
+- Foundation verification passed
+- No broken requirements found

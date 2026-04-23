@@ -1,0 +1,120 @@
+{
+  "timestamp_utc": "2026-04-19T12:52:59.302427+00:00",
+  "api": {
+    "endpoint": "/v1/llm/classify",
+    "provider_meta_endpoint": "/v1/llm/provider-meta",
+    "required_header": "X-API-Key"
+  },
+  "loan_cases": [
+    {
+      "case_id": "approval_recommendation",
+      "text": "Loan committee recommendation: approve this mortgage request; credit score 790, DTI 24%, stable employment for 8 years."
+    },
+    {
+      "case_id": "high_risk_rejection",
+      "text": "High-risk rejection: recent charge-offs, debt-to-income above 68%, and repeated delinquency history."
+    },
+    {
+      "case_id": "review_needed_edge_case",
+      "text": "Edge-case review needed: borrower has seasonal income and thin credit file, with collateral appraisal still pending."
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "copilot_sdk_without_token",
+      "token_env_state": "without_token",
+      "provider_meta_status": 200,
+      "provider_meta_key_fields": {
+        "mode": "copilot_sdk",
+        "selected_model": "gpt-4o",
+        "selection_reason": "preferred_model_unavailable_fallback",
+        "selected_layer": "base",
+        "copilot_token_source": null,
+        "copilot_token_ttl_seconds": null,
+        "copilot_refresh_required": false
+      },
+      "classify_results": [
+        {
+          "case_id": "approval_recommendation",
+          "status": 200,
+          "label": "APPROVE",
+          "confidence": 0.9,
+          "rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|keyword-match:approve"
+        },
+        {
+          "case_id": "high_risk_rejection",
+          "status": 200,
+          "label": "REVIEW",
+          "confidence": 0.7,
+          "rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback"
+        },
+        {
+          "case_id": "review_needed_edge_case",
+          "status": 200,
+          "label": "REVIEW",
+          "confidence": 0.7,
+          "rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback"
+        }
+      ],
+      "runtime_counts": {
+        "copilot_provider_classify_calls": 3,
+        "copilot_provider_errors": 3,
+        "deterministic_provider_classify_calls": 3
+      },
+      "path_assessment": "deterministic_fallback_path (ProviderInvocationError in CopilotProvider)"
+    },
+    {
+      "scenario": "copilot_sdk_with_token",
+      "token_env_state": "with_token",
+      "provider_meta_status": 200,
+      "provider_meta_key_fields": {
+        "mode": "copilot_sdk",
+        "selected_model": "gpt-4o",
+        "selection_reason": "preferred_model_unavailable_fallback",
+        "selected_layer": "base",
+        "copilot_token_source": "COPILOT_GITHUB_TOKEN",
+        "copilot_token_ttl_seconds": 8223396819,
+        "copilot_refresh_required": false
+      },
+      "classify_results": [
+        {
+          "case_id": "approval_recommendation",
+          "status": 200,
+          "label": "APPROVE",
+          "confidence": 0.9,
+          "rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|keyword-match:approve"
+        },
+        {
+          "case_id": "high_risk_rejection",
+          "status": 200,
+          "label": "REVIEW",
+          "confidence": 0.7,
+          "rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback"
+        },
+        {
+          "case_id": "review_needed_edge_case",
+          "status": 200,
+          "label": "REVIEW",
+          "confidence": 0.7,
+          "rationale": "copilot_sdk:preferred_model_unavailable_fallback:gpt-4o|default-fallback"
+        }
+      ],
+      "runtime_counts": {
+        "copilot_provider_classify_calls": 3,
+        "copilot_provider_errors": 0,
+        "deterministic_provider_classify_calls": 3
+      },
+      "path_assessment": "copilot_provider_logic_used (CopilotProvider executed; deterministic scoring still used internally)"
+    }
+  ],
+  "overall_runtime_totals": {
+    "copilot_provider_classify_calls": 6,
+    "copilot_provider_errors": 3,
+    "deterministic_provider_classify_calls": 6
+  },
+  "overall_findings": [
+    "provider-meta confirms copilot_sdk mode with selected_model and selection_reason in both token scenarios.",
+    "without token: CopilotProvider is called but errors, so classify falls back to deterministic provider path.",
+    "with token: CopilotProvider logic executes without error; output labels/rationales still come from deterministic scoring implementation."
+  ]
+}

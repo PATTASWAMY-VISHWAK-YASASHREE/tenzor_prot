@@ -1,0 +1,21 @@
+## Ruff
+PS> .\.venv\Scripts\python -m ruff check contracts services tests scripts
+All checks passed!
+
+
+## Mypy
+PS> .\.venv\Scripts\python -m mypy contracts services tests
+Success: no issues found in 46 source files
+
+
+## Pytest
+PS> .\.venv\Scripts\python -m pytest -q
+..........................                                               [100%]
+============================== warnings summary ===============================
+tests/test_agent_governance.py::test_enforce_request_policy_denies_blocked_pattern
+  C:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor\.venv\Lib\site-packages\pytest_asyncio\plugin.py:1216: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+    return asyncio.get_event_loop_policy()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 1 warning in 0.46s
+

@@ -1,0 +1,25 @@
+Validation started: 2026-04-19T08:54:13.1760089+05:30
+
+=== RUN: .\.venv\Scripts\python -m ruff check contracts services tests scripts ===
+All checks passed!
+EXIT_CODE: 0
+
+=== RUN: .\.venv\Scripts\python -m mypy contracts services tests ===
+Success: no issues found in 48 source files
+EXIT_CODE: 0
+
+=== RUN: .\.venv\Scripts\python -m pytest -q ===
+..................................                                       [100%]
+34 passed in 1.08s
+EXIT_CODE: 0
+
+=== RUN: .\.venv\Scripts\python -m bandit -q -r contracts services scripts ===
+EXIT_CODE: 0
+
+=== RUN: .\.venv\Scripts\python -m pip_audit -r requirements.txt -r requirements-dev.txt ===
+No known vulnerabilities found
+EXIT_CODE: 0
+
+Validation finished: 2026-04-19T08:56:22.2994342+05:30
+ALL_PASSED::true
+FAILED_COMMANDS::

@@ -1,0 +1,37 @@
+# Fetch 004 — OPA bundles + security (official docs)
+
+Date: 2026-04-17
+Sources:
+- https://www.openpolicyagent.org/docs/latest/management-bundles
+- https://www.openpolicyagent.org/docs/latest/security
+
+## Key findings
+1. Bundle distribution hardening
+   - Use ETag/If-None-Match to avoid unnecessary downloads.
+   - Prefer long polling when low-latency policy propagation is needed.
+   - Enable `bundles[_].persist: true` for startup recovery from last activated bundle.
+
+2. Bundle integrity/signing
+   - Signed bundles include `.signatures.json`; OPA verifies JWT signature + file hashes.
+   - If signing is configured but signatures are missing, activation fails.
+   - Snapshot bundles support signing; delta bundles currently do **not** support signing.
+
+3. Delta bundle caveats
+   - Data-only patching (no policy updates).
+   - Not persisted to disk the same way as snapshots.
+   - Empty patch operations can clear in-memory data; server-side sequencing and ETag discipline are critical.
+
+4. Multi-source/root management cautions
+   - Central aggregation is recommended when possible.
+   - Root overlap/conflict risks can put OPA in error states; monitor health/status APIs.
+
+5. API/server hardening
+   - Bind OPA to localhost where possible; expose only what is needed.
+   - Use TLS (`--tls-cert-file`, `--tls-private-key-file`), plus authn/authz (`--authentication`, `--authorization`).
+   - Keep sensitive credentials out of command-line args where possible.
+
+6. Health/monitoring separation
+   - `--diagnostic-addr` can expose health/metrics separately from main API listener.
+
+## Spike implication
+- Early production baseline should use signed snapshot bundles + persistence + ETag-based update flow; defer delta bundles until strict sequencing/rollback playbooks are in place.

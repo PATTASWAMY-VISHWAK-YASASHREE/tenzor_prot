@@ -1,0 +1,5 @@
+Command: .\\.venv\\Scripts\\python.exe -m pytest -q tests\\test_llm_gateway_provider_modes.py tests\\test_llm_gateway_auth_lifecycle.py tests\\test_llm_gateway_prompt_policy.py tests\\test_llm_gateway_device_flow.py
+Result: 33 passed in 0.72s
+
+Refactor verification command: .\\.venv\\Scripts\\python.exe -m pytest -q tests\\test_llm_gateway_provider_modes.py tests\\test_llm_gateway_device_flow.py
+Result: 20 passed in 0.51s

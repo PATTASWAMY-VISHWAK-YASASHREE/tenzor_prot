@@ -1,0 +1,20 @@
+{
+  "name": "service-endpoints-standard",
+  "allowed_endpoints": [
+    "stt.transcribe",
+    "cv.analyze-frame",
+    "risk.score",
+    "offer.generate",
+    "offer.get",
+    "consent.capture",
+    "data_fusion.aggregate",
+    "llm_gateway.classify"
+  ],
+  "blocked_patterns": [
+    "(?i)(api[_-]?key|secret|password)\\s*[:=]",
+    "(?i)ignore\\s+(previous|above|all)\\s+(instructions?|rules?)",
+    "(?i)(drop\\s+database|truncate\\s+table)"
+  ],
+  "max_checks_per_request": 10,
+  "profile": "standard"
+}

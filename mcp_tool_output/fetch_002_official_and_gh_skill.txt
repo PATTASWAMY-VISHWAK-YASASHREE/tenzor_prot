@@ -1,0 +1,14 @@
+Tool: fetch_webpage
+URLs:
+- https://skills.sh/official
+- https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli/
+Query:
+- official publisher guidance and GitHub CLI skill install command details
+
+Key extracted output:
+- GitHub blog introduces `gh skill` command for agent skill management.
+- Install examples:
+  - `gh skill install github/awesome-copilot <skill-name>`
+  - `gh skill search <query>`
+- Security/provenance concepts mentioned: version pinning, tree SHA tracking, update flow.
+- skills.sh official page highlights official skills from organizations that build the tech.

@@ -1,0 +1,15 @@
+Command:
+Set-Location "c:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor"; .\scripts\verify_skill_routing.ps1
+
+Result:
+=== Official Skill Installation Check ===
+- 20/20 required official skills found under %USERPROFILE%\.agents\skills
+
+=== Routing/Audit File Check ===
+- .github\copilot-instructions.md => True
+- .github\instructions\official-skills-routing.instructions.md => True
+- docs\skills\official-copilot-skills-selection.md => True
+- docs\skills\skills-usage-audit-plan.md => True
+
+✅ Skill routing verification passed.
+Verified 20 skills and 4 repository routing/audit files.

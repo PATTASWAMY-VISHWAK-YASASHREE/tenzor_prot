@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "base_prompt_version": "v1",
+  "allowed_deltas": [
+    "regulatory_context",
+    "fraud_focus",
+    "concise_reasoning"
+  ],
+  "allowed_templates": [
+    "labels_only",
+    "risk_first"
+  ]
+}

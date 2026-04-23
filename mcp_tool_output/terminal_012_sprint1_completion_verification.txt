@@ -1,0 +1,116 @@
+**********************
+PowerShell transcript start
+Start time: 20260418152121
+Username: ASUS\pvish
+RunAs User: ASUS\pvish
+Configuration Name: 
+Machine: ASUS (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -nop -nol -noe -c Set-PSReadLineOption -HistorySaveStyle SaveNothing
+Process ID: 17180
+PSVersion: 7.5.5
+PSEdition: Core
+GitCommitId: 7.5.5
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+RUN|.\.venv\Scripts\python -m ruff check contracts services tests scripts
+All checks passed!
+RESULT|ruff|PASS|exit=0
+RUN|.\.venv\Scripts\python -m mypy contracts services tests
+Success: no issues found in 28 source files
+RESULT|mypy|PASS|exit=0
+RUN|.\.venv\Scripts\python -m pytest -q
+.............                                                                                                    [100%]
+================================================== warnings summary ===================================================
+tests/test_agent_governance.py::test_enforce_request_policy_denies_blocked_pattern
+  C:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor\.venv\Lib\site-packages\pytest_asyncio\plugin.py:1216: DeprecationWa
+rning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+    return asyncio.get_event_loop_policy()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.46s
+RESULT|pytest|PASS|exit=0
+RUN|.\.venv\Scripts\python -m bandit -q -r contracts services scripts
+
+RESULT|bandit|PASS|exit=0
+RUN|.\.venv\Scripts\python -m pip_audit -r requirements.txt
+PS C:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor> $LASTEXITCODE = 0; echo ___BEGIN___COMMAND_OUTPUT_MARKER___; &{
+>> $logPath = "mcp_tool_output\terminal_012_sprint1_completion_verification.txt"
+>> New-Item -ItemType Directory -Force -Path "mcp_tool_output" | Out-Null
+>> if (Test-Path $logPath) { Remove-Item $logPath -Force }
+>>
+>> $overall = $true
+>>
+>> Start-Transcript -Path $logPath -Force | Out-Null
+>>
+>> Write-Host "RUN|.\.venv\Scripts\python -m ruff check contracts services tests scripts"
+>> .\.venv\Scripts\python -m ruff check contracts services tests scripts
+>> $ruff = $LASTEXITCODE
+>> if ($ruff -eq 0) { Write-Host "RESULT|ruff|PASS|exit=$ruff" } else { Write-Host "RESULT|ruff|FAIL|exit=$ruff"; $overa
+ll = $false }
+>>
+>> Write-Host "RUN|.\.venv\Scripts\python -m mypy contracts services tests"
+>> .\.venv\Scripts\python -m mypy contracts services tests
+>> $mypy = $LASTEXITCODE
+>> if ($mypy -eq 0) { Write-Host "RESULT|mypy|PASS|exit=$mypy" } else { Write-Host "RESULT|mypy|FAIL|exit=$mypy"; $overa
+ll = $false }
+>>
+>> Write-Host "RUN|.\.venv\Scripts\python -m pytest -q"
+>> .\.venv\Scripts\python -m pytest -q
+>> $pytest = $LASTEXITCODE
+>> if ($pytest -eq 0) { Write-Host "RESULT|pytest|PASS|exit=$pytest" } else { Write-Host "RESULT|pytest|FAIL|exit=$pytes
+t"; $overall = $false }
+>>
+>> Write-Host "RUN|.\.venv\Scripts\python -m bandit -q -r contracts services scripts"
+>> .\.venv\Scripts\python -m bandit -q -r contracts services scripts
+>> $bandit = $LASTEXITCODE
+>> if ($bandit -eq 0) { Write-Host "RESULT|bandit|PASS|exit=$bandit" } else { Write-Host "RESULT|bandit|FAIL|exit=$bandi
+t"; $overall = $false }
+>>
+>> Write-Host "RUN|.\.venv\Scripts\python -m pip_audit -r requirements.txt"
+>> .\.venv\Scripts\python -m pip_audit -r requirements.txt
+>> $pipaudit = $LASTEXITCODE
+>> if ($pipaudit -eq 0) { Write-Host "RESULT|pip_audit|PASS|exit=$pipaudit" } else { Write-Host "RESULT|pip_audit|FAIL|e
+xit=$pipaudit"; $overall = $false }
+>>
+>> if ($overall) { $overallText = "PASS" } else { $overallText = "FAIL" }
+>> Write-Host "OVERALL|$overallText"
+>> $json = [ordered]@{ ruff=$ruff; mypy=$mypy; pytest=$pytest; bandit=$bandit; pip_audit=$pipaudit; overall=$overallText
+ } | ConvertTo-Json -Compress
+>> Write-Host "SUMMARY_JSON|$json"
+>>
+>> Stop-Transcript | Out-Null
+>> }; echo ___BEGIN___COMMAND_DONE_MARKER___$LASTEXITCODE
+___BEGIN___COMMAND_OUTPUT_MARKER___
+RUN|.\.venv\Scripts\python -m ruff check contracts services tests scripts
+All checks passed!
+RESULT|ruff|PASS|exit=0
+RUN|.\.venv\Scripts\python -m mypy contracts services tests
+Success: no issues found in 28 source files
+RESULT|mypy|PASS|exit=0
+RUN|.\.venv\Scripts\python -m pytest -q
+.............                                                                                                    [100%]
+================================================== warnings summary ===================================================
+tests/test_agent_governance.py::test_enforce_request_policy_denies_blocked_pattern
+  C:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor\.venv\Lib\site-packages\pytest_asyncio\plugin.py:1216: DeprecationWa
+rning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+    return asyncio.get_event_loop_policy()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 0.46s
+RESULT|pytest|PASS|exit=0
+RUN|.\.venv\Scripts\python -m bandit -q -r contracts services scripts
+RESULT|bandit|PASS|exit=0
+RUN|.\.venv\Scripts\python -m pip_audit -r requirements.txt
+No known vulnerabilities found
+RESULT|pip_audit|PASS|exit=0
+OVERALL|PASS
+SUMMARY_JSON|{"ruff":0,"mypy":0,"pytest":0,"bandit":0,"pip_audit":0,"overall":"PASS"}
+**********************
+PowerShell transcript end
+End time: 20260418152218
+**********************

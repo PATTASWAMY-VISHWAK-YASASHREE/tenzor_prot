@@ -1,0 +1,16 @@
+Session date: 2026-04-19
+Purpose: Validate provided GitHub App URL and map App ID/Client ID to device-flow token generation steps.
+
+Fetched URLs:
+- https://github.com/apps/final-working
+- https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app
+- https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow
+- https://docs.github.com/en/apps/maintaining-github-apps/modifying-a-github-app
+- https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app
+
+Key findings:
+- App page resolves and is owned by `PATTASWAMY-VISHWAK-YASASHREE`.
+- For device flow, request uses `client_id` (not `app_id`) at `POST /login/device/code`.
+- Device flow must be enabled in GitHub App settings.
+- Token poll endpoint is `POST /login/oauth/access_token` with `grant_type=urn:ietf:params:oauth:grant-type:device_code`.
+- Generated user access token is suitable to populate `COPILOT_GITHUB_TOKEN` for temporary testing.

@@ -1,0 +1,26 @@
+Session date: 2026-04-19
+Purpose: Recursive fetch of raw upstream source references for direct pattern extraction.
+Query: Extract concrete logic details for token parsing, refresh locking, retry behavior, and base URL derivation patterns suitable for Python adaptation.
+URLs fetched:
+- https://github.com/badlogic/pi-mono/raw/refs/heads/main/packages/ai/src/utils/oauth/github-copilot.ts
+- https://github.com/badlogic/pi-mono/raw/refs/heads/main/packages/coding-agent/src/core/auth-storage.ts
+
+Raw-source findings:
+1) github-copilot.ts
+   - Base URL derivation from token: regex proxy-ep=([^;]+), then proxy. -> api.
+   - Device flow endpoints:
+     - https://<domain>/login/device/code
+     - https://<domain>/login/oauth/access_token
+     - https://api.<domain>/copilot_internal/v2/token
+   - Poll behavior:
+     - Wait-before-first-poll.
+     - slow_down adjusts interval and multiplier.
+   - Refresh behavior:
+     - refreshGitHubCopilotToken parses token + expires_at and subtracts 5-minute margin.
+2) auth-storage.ts
+   - Auth storage backend supports lock-protected sync/async operations.
+   - Refresh path uses withLockAsync to ensure single refresh writer.
+   - Priority order for key resolution: runtime override -> stored key -> oauth refresh path -> env -> fallback resolver.
+   - On refresh failure, reload and re-check if another process refreshed successfully.
+
+Outcome: Directly informs Phase 2A/2B module structure (`providers`, `auth`, lock-coordinated refresh manager) and fallback resolution order.

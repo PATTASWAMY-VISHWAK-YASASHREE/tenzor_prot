@@ -1,0 +1,22 @@
+Session date: 2026-04-19
+Purpose: Phase 2B auth lifecycle implementation reference refresh.
+Query: Extract implementation-critical details for phase 2B: device-flow polling interval and slow_down handling, token expiry margin behavior, proxy-ep parsing, and lock-protected refresh strategy.
+URLs fetched:
+- https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow
+- https://github.com/badlogic/pi-mono/raw/refs/heads/main/packages/ai/src/utils/oauth/github-copilot.ts
+- https://github.com/badlogic/pi-mono/raw/refs/heads/main/packages/coding-agent/src/core/auth-storage.ts
+
+Key takeaways:
+1) Device flow poll semantics:
+   - Use returned interval from /login/device/code as minimum poll interval.
+   - Handle authorization_pending by continuing poll.
+   - Handle slow_down by extending interval.
+2) Copilot base URL derivation:
+   - Parse proxy-ep=... token field and rewrite proxy.* -> api.*.
+3) Expiry safety margin:
+   - Upstream refresh path applies 5-minute margin before effective expiration.
+4) Lock-protected refresh:
+   - Use lock-guarded refresh path to prevent concurrent refresh races.
+   - Re-check storage/state after refresh errors in case another worker already refreshed.
+5) Implementation impact in tenzor:
+   - Add token parser + manager + lock refresher and wire Copilot provider through registry while preserving deterministic fallback.

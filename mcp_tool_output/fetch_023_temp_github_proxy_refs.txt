@@ -1,0 +1,11 @@
+Session date: 2026-04-19
+Purpose: Validate GitHub device-flow references used for temporary Copilot token testing setup.
+
+Fetched URLs:
+- https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow
+- https://github.com/login/device
+
+Key findings:
+- Device flow is documented as the supported OAuth 2.0 grant for headless/CLI-style authorization.
+- Verification URL for user code entry is `https://github.com/login/device`.
+- Access token polling endpoint remains `POST https://github.com/login/oauth/access_token` with interval handling.

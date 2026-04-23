@@ -1,0 +1,36 @@
+# Fetch 006 — Istio strict mTLS + authorization migration
+
+Date: 2026-04-17
+Sources:
+- https://istio.io/latest/docs/concepts/security/
+- https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/
+- https://istio.io/latest/docs/tasks/security/authorization/authz-http/
+- https://istio.io/latest/docs/reference/config/security/peer_authentication/
+- https://istio.io/latest/docs/reference/config/security/authorization-policy/
+
+## Key findings
+1. mTLS migration sequence
+   - Start with PERMISSIVE for onboarding mixed traffic.
+   - Move to STRICT per-namespace/workload when all clients are sidecar-ready.
+   - Mesh-wide STRICT policy belongs in root/system namespace.
+
+2. Policy precedence and defaults
+   - Authorization action order: CUSTOM → DENY → ALLOW.
+   - Without authz policies: allow all.
+   - `allow-nothing` (empty ALLOW policy) is a recommended incremental starting point.
+
+3. Dependency on strict mTLS for identity fields
+   - `principals`, `namespaces`, `source.principal`, `source.namespace` are mTLS-dependent.
+   - Best practice: use these with STRICT mTLS to avoid bypass/ambiguous behavior on plaintext.
+
+4. PeerAuthentication hierarchy
+   - Narrowest scope applies (workload > namespace > mesh).
+   - Root namespace workload-selector PeerAuthentication caveat exists (ignored in root ns).
+   - `portLevelMtls` applies to workload ports, not service ports.
+
+5. HTTP/TCP policy caveat
+   - HTTP-only fields on TCP workloads are ignored.
+   - For DENY with HTTP attrs, scope to ports carefully to avoid unintended broad denial.
+
+## Spike implication
+- Adopt phased rollout: permissive onboarding + telemetry verification, then strict mTLS and incremental authz allowlists starting from allow-nothing.

@@ -1,0 +1,40 @@
+# Fetch 005 — Temporal Worker Versioning + LangGraph persistence
+
+Date: 2026-04-17
+Sources:
+- https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning
+- https://docs.temporal.io/production-deployment/worker-deployments/deploy-workers-to-aws-eks
+- https://docs.temporal.io/develop/python
+- https://docs.langchain.com/oss/python/langgraph/persistence
+- https://docs.langchain.com/oss/python/langgraph/overview
+
+## Key findings
+1. Temporal deployment strategy
+   - Worker Versioning is the recommended production model for workflow code changes.
+   - Rolling deploys are called out as incompatible with Worker Versioning guarantees.
+   - Blue-green/rainbow strategies are first-class for safe routing + rollback.
+
+2. Pinned vs Auto-Upgrade behavior
+   - Pinned: execution consistency on one version; good for deterministic safety.
+   - Auto-Upgrade: spans versions; requires replay-safe evolution (often with patching).
+   - Long-running workflows may need Continue-As-New boundaries for safer upgrades.
+
+3. Operational caveats
+   - Queue-blocking risk can appear during ramp if Current/Ramping capacity is unhealthy.
+   - Version lifecycle states (active/draining/drained) should drive retirement decisions.
+
+4. EKS deployment baseline
+   - Use env-based worker config for address/namespace/task queue/API key.
+   - Keep non-sensitive settings in ConfigMap; secrets in Kubernetes Secret.
+
+5. LangGraph persistence requirements
+   - Checkpointing underpins HITL, memory, time travel, and fault tolerance.
+   - `thread_id` is required for durable state retrieval/resume.
+   - InMemory saver is for dev/test; production should use persistent checkpointers/stores.
+
+6. LangGraph durability/security
+   - Production checkpointer libraries include Postgres/SQLite/Cosmos options.
+   - Optional checkpoint encryption supported via AES serializer (`LANGGRAPH_AES_KEY`).
+
+## Spike implication
+- Sprint 1 should assume persistent checkpointer-backed graph runs and explicit Temporal versioning behavior per workflow type; avoid rolling-only worker rollout assumptions.

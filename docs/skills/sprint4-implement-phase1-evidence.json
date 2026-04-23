@@ -1,0 +1,24 @@
+{
+  "task": "sprint4-implement-phase1",
+  "category": "Security & compliance + QA & evaluation",
+  "skills_selected": ["agent-governance", "eval-driven-dev"],
+  "scope": [
+    "Governance parity for Sprint 2 services",
+    "Governance allowlist update",
+    "Negative policy coverage tests",
+    "Classifier substring bug fix"
+  ],
+  "evidence": {
+    "files_changed": [
+      "services/data_fusion/app/main.py",
+      "services/llm_gateway/app/main.py",
+      "infra/policies/agent-governance/service-endpoints-standard.json",
+      "tests/test_sprint2_service_scaffolds.py"
+    ],
+    "commands_planned": [
+      ".\\.venv\\Scripts\\python -m ruff check contracts services tests scripts",
+      ".\\.venv\\Scripts\\python -m mypy contracts services tests",
+      ".\\.venv\\Scripts\\python -m pytest -q"
+    ]
+  }
+}

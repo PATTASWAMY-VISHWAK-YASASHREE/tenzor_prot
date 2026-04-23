@@ -1,0 +1,14 @@
+Session date: 2026-04-19
+Purpose: Generate a fresh GitHub device code for immediate user authorization.
+
+Command:
+- POST https://github.com/login/device/code with client_id=Iv23liuVgYbLZwlARzsi
+
+Observed output:
+- verification_uri=https://github.com/login/device
+- user_code=BE7D-8A08
+- expires_in=899
+- interval=5
+
+Note:
+- Device user_code is short-lived and should be entered promptly.

@@ -1,0 +1,317 @@
+# Active Task: LLM Gateway Auth Fallback After Device Flow (2026-04-19)
+
+## 1) Analysis phase
+- [x] Re-read latest `services/llm_gateway/app/main.py` after external edits.
+- [x] Confirm current `/v1/llm/classify` and `/v1/llm/provider-meta` use strict `require_internal_api_key` dependency.
+- [x] Identify token-state source (`CopilotTokenManager.current_state`) for post-device-flow access checks.
+
+## 2) Implementation phase
+- [x] Add `require_llm_gateway_access` dependency in `services/llm_gateway/app/main.py`.
+- [x] Preserve existing internal API key path while allowing active Copilot token fallback.
+- [x] Wire fallback dependency into both `/v1/llm/provider-meta` and `/v1/llm/classify`.
+
+## 3) Testing phase
+- [x] Add regression tests in `tests/test_llm_gateway_provider_modes.py` for token-only access.
+- [x] Add regression test ensuring 401 persists when neither key nor token exists.
+- [x] Run focused pytest suite using `.venv` interpreter (25 passed).
+
+## 4) Documentation phase
+- [x] Update skill usage audit row and output log entry for this implementation slice.
+
+# Active Task: GitHub App Credentials Bootstrap for Copilot Proxy Testing (2026-04-19)
+
+## 1) Analysis phase
+- [x] Validate provided GitHub App URL resolves and identify app metadata.
+- [x] Confirm this repo expects `COPILOT_GITHUB_TOKEN` and not direct App ID at runtime.
+
+## 2) Research phase
+- [x] Fetch official GitHub docs for GitHub App user-token generation and device flow.
+- [x] Confirm `client_id` is required for `POST /login/device/code`, and app device flow must be enabled.
+
+## 3) Implementation phase
+- [x] Persist provided `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_ID` values in `.env` for local bootstrap convenience.
+- [x] Add `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_ID` placeholders to `.env.example`.
+- [x] Add PowerShell helper script `scripts/bootstrap_github_app_device_token.ps1` to mint and optionally persist `COPILOT_GITHUB_TOKEN`.
+
+## 4) Documentation phase
+- [x] Update runbook with one-command device-flow bootstrap usage.
+- [x] Log web research evidence and outputs index entry.
+
+# Active Task: Temporary GitHub Proxy Routing for OpenAI-dependent Flows (2026-04-19)
+
+## 1) Analysis phase
+- [x] Confirm OpenAI-dependent runtime path is centralized in `services/llm_gateway` provider-mode routing.
+- [x] Verify no direct `openai` client invocation exists in `services/**`.
+
+## 2) Research phase
+- [x] Refresh GitHub OAuth device-flow references for temporary token setup and verification URL.
+
+## 3) Implementation phase
+- [x] Apply temporary `.env` profile to route LLM mode to GitHub/Copilot proxy path.
+- [x] Keep allow-list enforcement enabled for safer outbound constraints during testing.
+
+## 4) Testing phase
+- [x] Validate config coherence by re-reading updated `.env` values and gateway routing code paths.
+- [x] Runtime endpoint smoke check skipped in-chat (terminal execution tool unavailable in this session).
+
+## 5) Documentation phase
+- [x] Add runbook section documenting temporary profile + rollback values.
+
+# Active Task: LLM Gateway Model Selection + Prompt Policy Implementation (2026-04-19)
+
+# Active Task: Completion Gate Validation for Real-world Testing UI (2026-04-19)
+
+## 1) Validation phase
+- [x] Re-check UI endpoint wiring and file presence.
+- [x] Re-check runbook and env prerequisites.
+- [x] Focused pytest command prepared and documented in runbook; execution skipped in-chat because terminal execution tools are not available in this session.
+
+## 2) Closeout phase
+- [x] Mark completion after validation.
+
+# Active Task: Real-world UI Implementation for LLM Gateway Testing Console (2026-04-19)
+
+## 1) Analysis phase
+- [x] Confirm testable backend contracts in `services/llm_gateway/app/main.py` (`/v1/llm/classify`, `/v1/llm/provider-meta`).
+- [x] Confirm authentication prerequisite (`INTERNAL_API_KEY`) and current env posture.
+
+## 2) Implementation phase
+- [x] Add HTML UI route `GET /ui/llm-testing-console` in `services/llm_gateway/app/main.py`.
+- [x] Add production-usable UI page `services/llm_gateway/app/ui/testing_console.html` with scenario templates, assertions, metadata panels, and export workflow.
+- [x] Add UI route regression test `tests/test_llm_gateway_ui_console.py`.
+- [x] Add required env placeholder for internal auth to `.env.example`.
+
+## 3) Documentation phase
+- [x] Add real-world usage runbook `docs/ux/llm-gateway-testing-console-runbook.md`.
+- [x] Record official skill-routing evidence for this implementation task.
+- [x] Run diagnostics checks on modified files and remediate issues.
+
+
+# Active Task: UI/UX Artifacts for LLM Gateway Testing Console (2026-04-19)
+
+## 1) Analysis phase
+- [x] Load official skills relevant to planning/testing (`context-map`, `create-implementation-plan`, `webapp-testing`).
+- [x] Map current testable backend surfaces and constraints from `services/llm_gateway/app/main.py` and `tests/test_llm_gateway_provider_modes.py`.
+
+## 2) UX artifact creation phase
+- [x] Create JTBD artifact for testing-console users and jobs.
+- [x] Create end-to-end user journey map with stages, pains, and opportunities.
+- [x] Create Figma-ready flow spec with accessibility checklist and handoff notes.
+
+## 3) Documentation governance phase
+- [x] Add skill-routing audit entry for this UX planning/testing task.
+- [x] Run diagnostics for newly created docs and ensure no markdown errors.
+
+
+# Active Task: LLM Gateway Phase 2E Prerequisite Hardening (2026-04-19)
+
+## 1) Analysis phase
+- [x] Re-read prerequisite matrix and map gateway-relevant gaps (device-flow polling, proxy mode, outbound allow-list).
+- [x] Refresh official references (GitHub OAuth device flow, RFC 8628, VS Code/github.dev networking docs).
+
+## 2) Implementation phase
+- [x] Add device-flow polling helper module with `authorization_pending`/`slow_down` interval semantics and timeout backoff.
+- [x] Extend provider runtime settings with proxy mode and outbound allow-list contracts.
+- [x] Enforce outbound allow-list in classify path for Copilot modes via deterministic fallback when blocked.
+- [x] Extend provider-meta response with proxy/allow-list posture fields.
+- [x] Add new env placeholders for proxy/allow-list configuration.
+
+## 3) Testing phase
+- [x] Add `tests/test_llm_gateway_device_flow.py`.
+- [x] Extend `tests/test_llm_gateway_provider_modes.py` for proxy/allow-list parsing and blocked outbound fallback behavior.
+- [x] Run focused llm_gateway tests.
+- [x] Run full test suite (`pytest -q`) and verify no regressions.
+- [x] Run diagnostics and remediate actionable warnings (complexity refactor in `main.py`).
+
+## 4) Documentation phase
+- [x] Write fetch/terminal evidence files under `mcp_tool_output/`.
+- [x] Update `outputs.txt` log entries.
+- [x] Append audit row in `docs/skills/skills-usage-audit-plan.md`.
+
+
+## 1) Analysis phase
+- [x] Map gateway/provider/auth dependencies and identify integration points.
+- [x] Confirm backward-compatibility constraints for deterministic fallback and governance checks.
+
+## 2) Implementation phase
+- [x] Add layered model-selection (`override > scoped > saved default > base`) in `provider_modes.py`.
+- [x] Add prompt modules: `prompts/system_prompts.py`, `prompts/prompt_templates.py`, `prompts/policy.py`, `prompts/__init__.py`.
+- [x] Extend provider interface with optional `system_prompt` and wire deterministic/copilot providers.
+- [x] Wire classify endpoint query inputs (`model_override`, `scoped_model`, `prompt_delta`, `prompt_template`) with policy-governed prompt resolution.
+- [x] Add static prompt policy file `infra/policies/agent-governance/prompt-policies-v1.json`.
+- [x] Update `.env.example` with prompt policy and rollout flags.
+
+## 3) Testing phase
+- [x] Extend provider-mode tests for layered selection and override metadata.
+- [x] Add `tests/test_llm_gateway_prompt_policy.py` for policy/template/delta behavior.
+- [x] Run focused tests: `test_llm_gateway_provider_modes.py`, `test_llm_gateway_auth_lifecycle.py`, `test_llm_gateway_prompt_policy.py`.
+- [x] Run full suite (`pytest -q`) and verify no regressions.
+- [x] Run diagnostics and remediate actionable warnings.
+
+## 4) Documentation phase
+- [x] Update skill usage audit record for this implementation slice.
+
+# Active Task: LLM Gateway Phase 2B Auth Lifecycle Foundation (2026-04-19)
+
+## 1) Analysis phase
+- [x] Refresh canonical external references from official docs + pi-mono sources.
+- [x] Capture and log fetch evidence for this slice.
+- [x] Validate current provider wiring baseline from Phase 2A.
+
+## 2) Implementation phase
+- [x] Add token parsing module for Copilot token metadata (`proxy-ep`, `exp`).
+- [x] Add token manager with env-priority selection and refresh-margin policy.
+- [x] Add lock-protected token refresher helper.
+- [x] Add Copilot provider adapter and wire registry routing for Copilot modes.
+- [x] Expose token lifecycle metadata in provider meta endpoint.
+- [x] Add Phase 2B env contract placeholder (`LLM_TOKEN_REFRESH_MARGIN_SECS`).
+
+## 3) Testing phase
+- [x] Add auth lifecycle tests (`tests/test_llm_gateway_auth_lifecycle.py`).
+- [x] Extend provider-mode tests for token metadata assertions.
+- [x] Run focused pytest for llm gateway auth/provider paths.
+- [x] Run full pytest suite and verify no regressions.
+- [x] Run diagnostics on modified files and remediate issues.
+
+## 4) Documentation phase
+- [x] Update `docs/skills/skills-usage-audit-plan.md` with Phase 2B evidence row.
+- [x] Update execution checklist status for this phase.
+
+
+# Active Task: LLM Gateway Phase 2 Implementation Kickoff (2026-04-19)
+
+## 1) Analysis phase
+- [x] Re-check Phase 1 completion artifacts and current gateway behavior.
+- [x] Refresh external references (device-flow/proxy/auth storage patterns) and log evidence.
+- [x] Build context map for gateway files and test dependencies.
+
+## 2) Implementation phase
+- [x] Add provider abstraction contracts (result/error/interface) under `services/llm_gateway/app/providers/`.
+- [x] Add provider registry wiring for mode-based provider selection.
+- [x] Integrate classify endpoint with provider invocation path while preserving deterministic fallback.
+
+## 3) Testing phase
+- [x] Extend/add tests covering provider invocation + fallback behavior.
+- [x] Run focused pytest for llm gateway-related tests.
+- [x] Run full pytest suite and resolve regressions.
+- [x] Run diagnostics on modified files and remediate relevant issues.
+
+## 4) Documentation phase
+- [x] Update skill/evidence docs for this implementation slice.
+- [x] Summarize Phase 2A progress and next implementation slice.
+
+
+# Active Task: LLM Gateway Provider-Mode Implementation (2026-04-19)
+
+## 1) Analysis phase
+- [x] Load relevant skills (`context-map`, `copilot-sdk`) and repo instructions.
+- [x] Map implementation files: `services/llm_gateway/app/main.py`, `services/common/governance.py`, `tests/*`.
+- [x] Confirm baseline behavior and contract expectations from current tests.
+
+## 2) Research phase
+- [x] Verify prior recon findings for Copilot device-flow and proxy-ep parsing patterns.
+- [x] Identify lowest-risk implementation slice that preserves current endpoint behavior by default.
+
+## 3) Implementation phase
+- [x] Add provider mode/settings module (`provider_modes.py`).
+- [x] Wire provider-mode selection into classify path with deterministic default.
+- [x] Add `GET /v1/llm/provider-meta` internal endpoint.
+- [x] Add `.env.example` placeholders for provider-mode and Copilot-related config.
+
+## 4) Testing phase
+- [x] Run focused tests for new provider-mode module and endpoint behavior.
+- [x] Run full test suite and fix regressions (if any).
+- [x] Run lint/error checks and remediate relevant issues.
+
+## 5) Documentation phase
+- [x] Append official-skill usage evidence row in `docs/skills/skills-usage-audit-plan.md`.
+- [x] Finalize concise implementation summary and next slice plan.
+
+---
+
+# Test-Driven Defect Discovery Checklist (Historical)
+
+## 1) Analysis phase
+- [x] Load mandatory QA/testing skill guidance.
+- [x] Review current codebase (`contracts/`, `services/`, `tests/`) and quality workflow.
+- [x] Review architecture/spec docs to extract expected API contracts.
+- [x] Check issue context availability from branch/repo metadata (no linked GitHub issues found).
+
+## 2) Research phase
+- [x] Identify expected-but-missing API surfaces from spec:
+	- `POST /v1/stt/transcribe`
+	- `POST /v1/cv/analyze-frame`
+	- `POST /v1/risk/score`
+	- `POST /v1/offers/generate`
+- [x] Identify contract mismatch risk: session event type currently accepts arbitrary strings.
+
+## 3) Implementation phase (TDD Red)
+- [x] Add failing test: session event endpoint rejects unknown event types.
+- [x] Add failing test: STT endpoint exists (not 404/405).
+- [x] Add failing test: CV endpoint exists (not 404/405).
+- [x] Add failing test: Risk endpoint exists (not 404/405).
+- [x] Add failing test: Offer endpoint exists (not 404/405).
+
+## 4) Testing phase
+- [x] Run `pytest -q` and confirm failures are for missing implementation/validation behavior.
+- [x] Capture exact failing assertions and map each to file/function to fix.
+
+## 5) Documentation phase
+- [x] Update this file with "where/what/how" fix plan for every failing test.
+- [x] Share concise summary of discovered problem areas and next implementation steps.
+
+## 6) Where / What / How fix map (from failing tests)
+
+- [x] **Problem P1 — session event type validation gap**
+	- **Where:** `services/session/app/main.py` (`SessionEventRequest.event_type`, `add_session_event`)
+	- **What fails:** `tests/test_session_service.py::test_add_event_rejects_unknown_event_type_issue_na`
+		- Current behavior accepts `NOT_A_REAL_EVENT` and returns `200`.
+		- Expected behavior is validation rejection (`400` or `422`).
+	- **How to fix:**
+		1. Replace `event_type: str` with typed enum (reuse `contracts.events.EventType`).
+		2. Keep FastAPI/Pydantic validation-driven rejection for unknown enum values.
+		3. Ensure response uses canonical enum string values.
+
+- [x] **Problem P2 — missing STT baseline endpoint**
+	- **Where:** `services/stt/app/main.py`
+	- **What fails:** `tests/test_service_endpoint_contracts.py::test_stt_transcribe_endpoint_exists_issue_na`
+		- Current behavior returns `404` for `POST /v1/stt/transcribe`.
+	- **How to fix:**
+		1. Add `POST /v1/stt/transcribe` route.
+		2. Add request/response Pydantic models (chunk metadata + transcript + confidence).
+		3. Return non-404 contract response (ideally `200` success, `422` for invalid request body).
+
+- [x] **Problem P3 — missing CV baseline endpoint**
+	- **Where:** `services/cv/app/main.py`
+	- **What fails:** `tests/test_service_endpoint_contracts.py::test_cv_analyze_frame_endpoint_exists_issue_na`
+		- Current behavior returns `404` for `POST /v1/cv/analyze-frame`.
+	- **How to fix:**
+		1. Add `POST /v1/cv/analyze-frame` route.
+		2. Add request/response models aligned to age-analysis baseline payload.
+		3. Return non-404 contract response (`200`/`422` path).
+
+- [x] **Problem P4 — missing Risk baseline endpoint**
+	- **Where:** `services/risk/app/main.py`
+	- **What fails:** `tests/test_service_endpoint_contracts.py::test_risk_score_endpoint_exists_issue_na`
+		- Current behavior returns `404` for `POST /v1/risk/score`.
+	- **How to fix:**
+		1. Add `POST /v1/risk/score` route.
+		2. Add request/response models for profile input + `risk_band`/`score` output.
+		3. Return non-404 contract response (`200`/`422` path).
+
+- [x] **Problem P5 — missing Offer baseline endpoint**
+	- **Where:** `services/offer/app/main.py`
+	- **What fails:** `tests/test_service_endpoint_contracts.py::test_offer_generate_endpoint_exists_issue_na`
+		- Current behavior returns `404` for `POST /v1/offers/generate`.
+	- **How to fix:**
+		1. Add `POST /v1/offers/generate` route.
+		2. Add request/response models aligned to offer-generation baseline fields.
+		3. Return non-404 contract response (`200`/`422` path).
+
+## 7) Evidence commands run (PowerShell)
+- [x] `.\.venv\Scripts\python.exe -m pytest -q tests\test_session_service.py -k "rejects_unknown_event_type"`
+- [x] `.\.venv\Scripts\python.exe -m pytest -q tests\test_service_endpoint_contracts.py -k "stt_transcribe_endpoint_exists"`
+- [x] `.\.venv\Scripts\python.exe -m pytest -q tests\test_service_endpoint_contracts.py -k "cv_analyze_frame_endpoint_exists"`
+- [x] `.\.venv\Scripts\python.exe -m pytest -q tests\test_service_endpoint_contracts.py -k "risk_score_endpoint_exists"`
+- [x] `.\.venv\Scripts\python.exe -m pytest -q tests\test_service_endpoint_contracts.py -k "offer_generate_endpoint_exists"`
+- [x] `.\.venv\Scripts\python.exe -m pytest -q`

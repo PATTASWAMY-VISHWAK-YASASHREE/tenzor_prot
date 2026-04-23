@@ -1,0 +1,29 @@
+Post-fix validation started: 2026-04-18T22:45:06.3846795+05:30
+
+=== COMMAND: .\\.venv\\Scripts\\python -m ruff check contracts services tests scripts ===
+All checks passed!
+[exit_code]=0
+
+=== COMMAND: .\\.venv\\Scripts\\python -m mypy contracts services tests ===
+Success: no issues found in 48 source files
+[exit_code]=0
+
+=== COMMAND: .\\.venv\\Scripts\\python -m pytest -q ===
+.........................................                                [100%]
+============================== warnings summary ===============================
+tests/test_agent_governance.py::test_enforce_request_policy_denies_blocked_pattern
+  C:\Users\pvish\OneDrive - UCB-O365\Desktop\tenzor\.venv\Lib\site-packages\pytest_asyncio\plugin.py:1216: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+    return asyncio.get_event_loop_policy()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 1 warning in 0.62s
+[exit_code]=0
+
+=== COMMAND: .\\.venv\\Scripts\\python -m bandit -q -r contracts services scripts ===
+[exit_code]=0
+
+=== COMMAND: .\\.venv\\Scripts\\python -m pip_audit -r requirements.txt ===
+No known vulnerabilities found
+[exit_code]=0
+
+VALIDATION_STATUS=PASS

@@ -1,0 +1,13 @@
+{
+  "tool": "eval-driven-dev",
+  "applied": true,
+  "focus": "negative/policy coverage and bug-regression tests",
+  "targets": [
+    "tests/test_sprint2_service_scaffolds.py"
+  ],
+  "added_cases": [
+    "data_fusion aggregate governance deny",
+    "llm_gateway classify governance deny",
+    "llm_gateway disapprove does not match approve"
+  ]
+}

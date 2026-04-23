@@ -1,0 +1,14 @@
+# Fetch 009 — OPA configuration addendum
+
+Date: 2026-04-17
+Source:
+- https://www.openpolicyagent.org/docs/latest/configuration
+
+## Additional notes captured
+- Prefer object/map config style over list style when using CLI overrides (`--set`, `--set-file`) to avoid whole-index overwrite behavior.
+- Environment variable substitution is supported in `opa run` config loading (`${VAR}`), undefined vars resolve to empty string.
+- Remote bundle shorthand exists for quick testing but should be replaced with explicit production config.
+- OCI service type requires persistence path management for layer cache and cleanup planning.
+
+## Spike implication
+- Enforce explicit, map-based OPA config templates in repo standards to reduce operational drift and secret-handling mistakes.

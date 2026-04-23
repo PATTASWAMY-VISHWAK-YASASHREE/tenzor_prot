@@ -1,0 +1,19 @@
+Tool: fetch_webpage
+URLs:
+- https://skills.sh/
+- https://github.com/github/awesome-copilot/blob/main/docs/README.skills.md
+Query:
+- official skills installation commands, trusted sources, and relevant skills for Python, FastAPI, AI agents, testing, and architecture
+
+Key extracted output:
+- skills.sh indicates open agent skills ecosystem and `npx skills add <owner/repo>` workflow.
+- awesome-copilot skills page indicates skills are folder-based with `SKILL.md` and optional assets.
+- README.skills references GitHub CLI install syntax and broad list of available skills.
+- Relevant discovered skill names for this project context include:
+  - context-map
+  - create-implementation-plan
+  - secret-scanning
+  - security-review
+  - agent-governance
+  - eval-driven-dev
+  - threat-model-analyst

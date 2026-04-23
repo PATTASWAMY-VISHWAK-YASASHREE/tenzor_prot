@@ -1,0 +1,31 @@
+Session date: 2026-04-19
+Purpose: Phase 2 implementation kickoff external reference validation.
+Query: Summarize actionable implementation details for Python FastAPI phase-2: OAuth device flow polling/backoff, token refresh/locking, proxy endpoint derivation, browser auth context constraints, and safe fallback strategies.
+URLs fetched:
+- https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow
+- https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+- https://code.visualstudio.com/docs/editor/vscode-web
+- https://code.visualstudio.com/docs/setup/network
+- https://github.com/badlogic/pi-mono/blob/main/packages/ai/src/utils/oauth/github-copilot.ts
+- https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/src/core/auth-storage.ts
+- https://github.com/badlogic/pi-mono/blob/main/packages/web-ui/src/utils/auth-token.ts
+- https://github.com/badlogic/pi-mono/blob/main/packages/agent/src/proxy.ts
+- https://github.com/badlogic/pi-mono/blob/main/packages/web-ui/src/utils/proxy-utils.ts
+- https://github.com/badlogic/pi-mono/blob/main/packages/web-ui/src/dialogs/SettingsDialog.ts
+
+Key extracted implementation notes:
+1) Device flow polling:
+   - Respect interval from /login/device/code.
+   - Handle authorization_pending with continued polling.
+   - Handle slow_down by increasing polling interval.
+2) Copilot token exchange:
+   - Use /copilot_internal/v2/token with Bearer token.
+   - Parse proxy-ep=... from token and convert proxy.* -> api.* for base URL.
+3) Token lifecycle hardening:
+   - Lock-protected refresh is required to avoid concurrent refresh races.
+4) Browser/web context:
+   - github.dev/vscode.dev store working state in browser-local storage and run in sandboxed constraints.
+5) Proxy behaviors:
+   - Policy-driven proxy usage and URL rewrite pattern (<proxy-url>/?url=<encoded-target-url>) is an established pattern.
+
+Outcome: Used to shape phase-2 auth/provider design and fallback behavior in the local FastAPI implementation.

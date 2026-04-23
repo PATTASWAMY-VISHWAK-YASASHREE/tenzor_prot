@@ -1,0 +1,32 @@
+# Fetch 008 — OPA status/monitoring/config for rollout gates
+
+Date: 2026-04-17
+Sources:
+- https://www.openpolicyagent.org/docs/latest/monitoring
+- https://www.openpolicyagent.org/docs/latest/management-status
+- https://www.openpolicyagent.org/docs/latest/configuration
+
+## Key findings
+1. Status reporting model
+   - OPA can push status updates on bundle download/activation and plugin state changes.
+   - Status payload includes per-bundle revision/timestamps/errors/http_code and plugin states.
+   - Remote status endpoint expects POST `/status[/<partition_name>]`.
+
+2. Monitoring/health
+   - `/health` endpoint is available for runtime checks.
+   - Prometheus exposes core runtime and HTTP latency metrics by default in server mode.
+   - Status plugin can export status-specific metrics (bundle load success/fail, activation timing).
+
+3. Configuration controls relevant to production
+   - `bundles[_].persist`, polling intervals, long polling timeout, signing key/scope.
+   - `services` support multiple authn modes (bearer, mTLS, OAuth2, cloud-native signing).
+   - `keys` section defines signature verification key material and algorithms.
+
+4. Credential and exposure caution
+   - `/v1/config` can expose runtime config details; enforce API authz appropriately.
+   - Prefer token paths / file-based secret injection over inline plaintext values.
+
+## Suggested rollout gates
+- Gate 1: bundle activation success timestamp updates and no activation error code.
+- Gate 2: plugin status remains OK after policy updates.
+- Gate 3: `bundle_failed_load_counter` remains zero (or bounded) during rollout window.

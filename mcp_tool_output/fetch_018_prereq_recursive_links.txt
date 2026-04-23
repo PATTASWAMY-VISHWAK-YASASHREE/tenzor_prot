@@ -1,0 +1,11 @@
+Web fetch evidence (recursive follow-up)
+Date: 2026-04-19
+Sources:
+1) https://tools.ietf.org/html/rfc8628#section-3.5 (redirect target fetched separately)
+2) https://docs.github.com/en/codespaces/the-githubdev-web-based-editor#using-githubdev-behind-a-firewall
+3) https://www.chromium.org/developers/design-documents/network-settings
+
+Key extracted constraints used for implementation:
+- github.dev behind-firewall requires allow-listing specific CDN/update/API endpoints.
+- Chromium network model uses system network settings by default; explicit proxy flags exist for no-proxy/manual/PAC/bypass behaviors.
+- Proxy bypass lists and explicit host policy are first-class operational controls.

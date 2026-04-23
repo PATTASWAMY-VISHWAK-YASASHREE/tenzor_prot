@@ -1,0 +1,15 @@
+Session date: 2026-04-19
+Purpose: Collect official links for API key/token acquisition pages used in current response.
+
+Fetched URLs:
+- https://platform.openai.com/api-keys
+- https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/create-resource?pivots=web-portal
+- https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow
+- https://developer.hashicorp.com/vault/docs/commands/token/create
+- https://github.com/settings/tokens
+
+Key findings:
+- OpenAI key generation starts from the OpenAI Platform API keys page.
+- Azure OpenAI requires creating a resource and deployment in Azure portal/Foundry; endpoint/deployment are set from that resource.
+- GitHub device flow page is authoritative for obtaining OAuth access tokens used in headless flows.
+- Vault token creation is documented via `vault token create` command reference.

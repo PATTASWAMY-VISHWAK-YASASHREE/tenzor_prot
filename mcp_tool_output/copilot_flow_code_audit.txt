@@ -1,0 +1,26 @@
+Copilot flow code audit (Todo: copilot-flow-code-audit)
+
+1) GitHub device flow usage in llm_gateway
+- device_flow utilities are defined in auth/device_flow.py (device_flow.py:10-74).
+- They are only re-exported via auth/__init__.py (auth/__init__.py:2-7,18-22).
+- No runtime call site was found in main/provider paths (main.py, providers/registry.py, providers/copilot.py).
+Conclusion: GitHub device flow polling logic is present as utility code but is not actively invoked by llm_gateway runtime paths.
+
+2) Token loading/refresh trigger conditions
+- Token source priority is COPILOT_GITHUB_TOKEN, then GH_TOKEN, then GITHUB_TOKEN (auth/token_manager.py:10-14,55-60).
+- Token metadata/TTL is parsed in current_state(), and refresh_required is true when ttl_seconds <= refresh margin (auth/token_manager.py:62-78).
+- Refresh is attempted only when allow_refresh=True, refresher exists, and refresh_required is true (auth/token_manager.py:80-93).
+- Copilot provider requests token and raises ProviderInvocationError("copilot_token_unavailable") if token is missing (providers/copilot.py:27-30).
+
+3) Model selection trigger conditions
+- Provider settings (mode, preferred/fallback/available models, saved default, etc.) are loaded from env (provider_modes.py:182-244).
+- select_model_layered() is used in provider meta and classify endpoints (main.py:336,396-401).
+- Layered precedence is model_override -> scoped_model -> saved_default, with availability checks when runtime inventory exists (provider_modes.py:295-318).
+- Base selection falls back through preferred -> fallback_models -> first available; deterministic mode yields selected_model=None (provider_modes.py:247-283).
+
+4) Deterministic fallback trigger conditions
+- Registry returns deterministic provider directly in deterministic mode; copilot modes construct CopilotProvider with deterministic fallback provider (providers/registry.py:19-35).
+- classify endpoint catches ProviderInvocationError and routes to deterministic provider (main.py:422-428).
+- Outbound allowlist block explicitly raises ProviderInvocationError before provider call (main.py:402-425).
+- CopilotProvider always delegates actual classify execution to fallback_provider.classify() after token check (providers/copilot.py:31-43).
+Conclusion: Deterministic path is guaranteed on ProviderInvocationError and is also used for classify execution inside current CopilotProvider implementation.

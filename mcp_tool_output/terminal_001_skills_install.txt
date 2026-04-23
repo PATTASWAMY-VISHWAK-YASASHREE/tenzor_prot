@@ -1,0 +1,19 @@
+Tool: run_in_terminal (online command)
+Command pattern:
+- npx skills add github/awesome-copilot@<skill> -g -y
+
+Installer confirmation:
+- skills@1.5.0 installed by npx prompt acceptance
+
+Installed skills (verified):
+- context-map
+- create-implementation-plan
+- secret-scanning
+- security-review
+- agent-governance
+- eval-driven-dev
+- threat-model-analyst
+
+Verification command result:
+- SKILL.md exists for all 7 installed skills under:
+  C:\Users\pvish\.agents\skills\<skill>\SKILL.md

@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Gateway Testing Console</title>
+    <style>
+      :root {
+        --bg-1: #0a0f1f;
+        --bg-2: #121a33;
+        --glass: rgba(255, 255, 255, 0.12);
+        --glass-strong: rgba(255, 255, 255, 0.18);
+        --text: #eef4ff;
+        --muted: #a5b4d6;
+        --accent: #7c9cff;
+        --good: #35d399;
+        --warn: #fbbf24;
+        --bad: #f87171;
+        --ring: rgba(124, 156, 255, 0.45);
+        --border: rgba(255, 255, 255, 0.22);
+        --shadow: 0 14px 32px rgba(8, 12, 24, 0.46);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        background:
+          radial-gradient(1300px 900px at -12% -10%, #2f4ca8 0%, transparent 56%),
+          radial-gradient(1000px 700px at 112% 8%, #225d8a 0%, transparent 52%),
+          linear-gradient(145deg, var(--bg-1), var(--bg-2));
+        font-family: "Segoe UI", "Aptos", "Calibri", system-ui, sans-serif;
+      }
+
+      .shell {
+        max-width: 1360px;
+        margin: 24px auto 48px;
+        padding: 0 18px;
+      }
+
+      .hero {
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        background: linear-gradient(160deg, var(--glass-strong), rgba(255, 255, 255, 0.04));
+        backdrop-filter: blur(14px) saturate(125%);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(1.4rem, 2vw, 2rem);
+        letter-spacing: 0.2px;
+      }
+
+      .hero p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: minmax(330px, 420px) 1fr;
+      }
+
+      .panel {
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        padding: 16px;
+      }
+
+      .panel h2 {
+        font-size: 1rem;
+        margin: 0 0 10px;
+        letter-spacing: 0.18px;
+      }
+
+      .group {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 12px;
+        background: rgba(0, 0, 0, 0.08);
+      }
+
+      .group h3 {
+        margin: 0 0 10px;
+        font-size: 0.92rem;
+        color: #dce7ff;
+      }
+
+      label {
+        display: block;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 10px;
+        color: var(--text);
+        padding: 9px 10px;
+        font-size: 0.9rem;
+        outline: none;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #b8c7e6;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus,
+      button:focus {
+        box-shadow: 0 0 0 3px var(--ring);
+      }
+
+      textarea {
+        min-height: 94px;
+        resize: vertical;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .actions,
+      .scenarios {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button {
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text);
+        border-radius: 12px;
+        padding: 9px 12px;
+        font-size: 0.86rem;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px) scale(1.015);
+        background: rgba(255, 255, 255, 0.17);
+      }
+
+      button.primary {
+        background: linear-gradient(140deg, #6d8dff, #5780ff);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+
+      button.good {
+        border-color: rgba(53, 211, 153, 0.55);
+      }
+
+      button.bad {
+        border-color: rgba(248, 113, 113, 0.55);
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+
+      .status.ok {
+        border-color: rgba(53, 211, 153, 0.4);
+      }
+
+      .status.warn {
+        border-color: rgba(251, 191, 36, 0.5);
+      }
+
+      .status.bad {
+        border-color: rgba(248, 113, 113, 0.55);
+      }
+
+      .kv {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .card {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 12px;
+        padding: 10px;
+        background: rgba(0, 0, 0, 0.13);
+      }
+
+      .card .k {
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .card .v {
+        font-size: 0.92rem;
+        word-break: break-word;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 6px;
+      }
+
+      .chip {
+        font-size: 0.76rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        padding: 4px 10px;
+      }
+
+      .json {
+        width: 100%;
+        min-height: 180px;
+        background: rgba(7, 10, 20, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        padding: 12px;
+        color: #d9e6ff;
+        overflow: auto;
+        font-family: "Cascadia Code", "Consolas", monospace;
+        font-size: 0.78rem;
+        white-space: pre-wrap;
+      }
+
+      @media (max-width: 1020px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <section class="hero">
+        <h1>LLM Gateway Testing Console</h1>
+        <p>
+          Real-world validation console for provider mode, prompt policy, model layering, and outbound allow-list behavior.
+        </p>
+      </section>
+
+      <main class="grid">
+        <section class="panel" aria-label="Configuration panel">
+          <h2>Scenario Builder</h2>
+
+          <div class="group">
+            <h3>Connection</h3>
+            <label for="baseUrl">Gateway Base URL</label>
+            <input id="baseUrl" type="text" placeholder="https://localhost:8000" />
+
+            <label for="apiKey" style="margin-top: 8px;">Internal API Key</label>
+            <input id="apiKey" type="password" placeholder="internal-api-key-test" />
+          </div>
+
+          <div class="group">
+            <h3>Quick Scenarios</h3>
+            <div class="scenarios">
+              <button type="button" onclick="applyScenario('baseline')">Baseline deterministic</button>
+              <button type="button" onclick="applyScenario('override')">Model override</button>
+              <button type="button" onclick="applyScenario('prompt')">Prompt policy</button>
+              <button type="button" onclick="applyScenario('allowlist')">Allow-list blocked</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Classify Request</h3>
+            <label for="text">Text</label>
+            <textarea id="text" placeholder="Enter customer message to classify..."></textarea>
+
+            <label for="labels" style="margin-top: 8px;">Labels (comma-separated)</label>
+            <input id="labels" type="text" value="APPROVE,REVIEW" />
+
+            <div class="row" style="margin-top: 8px;">
+              <div>
+                <label for="modelOverride">model_override</label>
+                <input id="modelOverride" type="text" placeholder="gpt-4o" />
+              </div>
+              <div>
+                <label for="scopedModel">scoped_model</label>
+                <input id="scopedModel" type="text" placeholder="gpt-5-mini" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top: 8px;">
+              <div>
+                <label for="promptDelta">prompt_delta</label>
+                <input id="promptDelta" type="text" placeholder="risk_focus" />
+              </div>
+              <div>
+                <label for="promptTemplate">prompt_template</label>
+                <input id="promptTemplate" type="text" placeholder="label_guard" />
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Assertions (Optional)</h3>
+            <div class="row">
+              <div>
+                <label for="expectedLabel">Expected label</label>
+                <input id="expectedLabel" type="text" placeholder="APPROVE" />
+              </div>
+              <div>
+                <label for="expectToken">Expected rationale token</label>
+                <input id="expectToken" type="text" placeholder="selection_layer=override" />
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="primary" onclick="runClassify()">Run classify</button>
+            <button type="button" onclick="fetchProviderMeta()">Fetch provider-meta</button>
+            <button type="button" onclick="savePreset()">Save preset</button>
+            <button type="button" onclick="loadPreset()">Load preset</button>
+            <button type="button" onclick="exportScenario()">Copy scenario bundle</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Results panel">
+          <h2>Results</h2>
+          <div id="globalStatus" class="status warn" aria-live="polite">Ready</div>
+
+          <div class="group" style="margin-top: 10px;">
+            <h3>Classify Outcome</h3>
+            <div class="kv">
+              <div class="card"><div class="k">Label</div><div id="label" class="v">-</div></div>
+              <div class="card"><div class="k">Confidence</div><div id="confidence" class="v">-</div></div>
+            </div>
+            <div class="card" style="margin-top: 8px;">
+              <div class="k">Rationale</div>
+              <div id="rationale" class="v">-</div>
+              <div id="rationaleChips" class="chips"></div>
+            </div>
+            <div class="actions" style="margin-top: 8px;">
+              <button type="button" class="good" onclick="markResult('pass')">Mark pass</button>
+              <button type="button" class="bad" onclick="markResult('fail')">Mark fail</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>provider-meta snapshot</h3>
+            <div id="metaCards" class="kv"></div>
+          </div>
+
+          <div class="group">
+            <h3>Raw payloads</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div>
+                <label for="requestDump">Request</label>
+                <pre id="requestDump" class="json" tabindex="0"></pre>
+              </div>
+              <div>
+                <label for="responseDump">Response</label>
+                <pre id="responseDump" class="json" tabindex="0"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const state = {
+        lastRequest: null,
+        lastResponse: null,
+        lastProviderMeta: null,
+        resultMark: null,
+      };
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function setStatus(message, kind = "warn") {
+        const node = byId("globalStatus");
+        node.className = `status ${kind}`;
+        node.textContent = message;
+      }
+
+      function setDefaults() {
+        byId("baseUrl").value = window.location.origin;
+        byId("text").value = "Please review this loan approval case due to inconsistent signals.";
+      }
+
+      function baseUrl() {
+        return byId("baseUrl").value.trim().replace(/\/$/, "");
+      }
+
+      function authHeaders() {
+        const apiKey = byId("apiKey").value.trim();
+        const headers = { "Content-Type": "application/json" };
+        if (apiKey) {
+          headers["X-API-Key"] = apiKey;
+        }
+        return headers;
+      }
+
+      function parseLabels(raw) {
+        return raw
+          .split(",")
+          .map((v) => v.trim())
+          .filter((v) => v.length > 0);
+      }
+
+      function scenarioInput() {
+        return {
+          text: byId("text").value.trim(),
+          labels: parseLabels(byId("labels").value.trim() || "APPROVE,REVIEW"),
+          query: {
+            model_override: byId("modelOverride").value.trim(),
+            scoped_model: byId("scopedModel").value.trim(),
+            prompt_delta: byId("promptDelta").value.trim(),
+            prompt_template: byId("promptTemplate").value.trim(),
+          },
+          expected: {
+            label: byId("expectedLabel").value.trim(),
+            token: byId("expectToken").value.trim(),
+          },
+        };
+      }
+
+      function toUrlWithQuery(path, query) {
+        const url = new URL(baseUrl() + path);
+        Object.entries(query).forEach(([k, v]) => {
+          if (v) {
+            url.searchParams.set(k, v);
+          }
+        });
+        return url.toString();
+      }
+
+      function writeDump(id, payload) {
+        byId(id).textContent = JSON.stringify(payload, null, 2);
+      }
+
+      function renderRationaleChips(rationale) {
+        const chips = byId("rationaleChips");
+        chips.innerHTML = "";
+        const tokens = String(rationale || "")
+          .split("|")
+          .map((token) => token.trim())
+          .filter((token) => token && token.includes("="));
+
+        tokens.forEach((token) => {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = token;
+          chips.appendChild(chip);
+        });
+      }
+
+      function renderProviderMeta(meta) {
+        const host = byId("metaCards");
+        host.innerHTML = "";
+        const fields = [
+          ["mode", meta.mode],
+          ["selected_model", meta.selected_model],
+          ["selected_layer", meta.selected_layer],
+          ["selection_reason", meta.selection_reason],
+          ["proxy_mode", meta.proxy_mode],
+          ["allowlist_enforced", String(meta.outbound_allowlist_enforced)],
+          ["copilot_base_url_allowed", String(meta.copilot_base_url_allowed)],
+          ["prompt_policy_version", meta.prompt_policy_version],
+        ];
+
+        fields.forEach(([k, v]) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `<div class=\"k\">${k}</div><div class=\"v\">${v ?? "-"}</div>`;
+          host.appendChild(card);
+        });
+      }
+
+      async function fetchProviderMeta() {
+        try {
+          setStatus("Loading provider-meta...", "warn");
+          const response = await fetch(baseUrl() + "/v1/llm/provider-meta", {
+            method: "GET",
+            headers: authHeaders(),
+          });
+          const payload = await response.json();
+
+          state.lastProviderMeta = payload;
+          writeDump("responseDump", payload);
+
+          if (!response.ok) {
+            setStatus("provider-meta failed", "bad");
+            return;
+          }
+
+          renderProviderMeta(payload);
+          setStatus("provider-meta loaded", "ok");
+        } catch (error) {
+          setStatus("provider-meta request error", "bad");
+          writeDump("responseDump", { error: String(error) });
+        }
+      }
+
+      function evaluateAssertions(result, expected) {
+        if (!expected.label && !expected.token) {
+          return { state: "warn", message: "No assertions configured" };
+        }
+        if (expected.label && result.label !== expected.label) {
+          return { state: "bad", message: `Label mismatch: expected ${expected.label}, got ${result.label}` };
+        }
+        if (expected.token && !String(result.rationale || "").includes(expected.token)) {
+          return { state: "bad", message: `Missing rationale token: ${expected.token}` };
+        }
+        return { state: "ok", message: "Assertions passed" };
+      }
+
+      async function runClassify() {
+        const input = scenarioInput();
+        if (!input.text) {
+          setStatus("Text is required", "bad");
+          return;
+        }
+        if (!input.labels.length) {
+          setStatus("At least one label is required", "bad");
+          return;
+        }
+
+        const requestBody = { text: input.text, labels: input.labels };
+        const url = toUrlWithQuery("/v1/llm/classify", input.query);
+
+        state.lastRequest = { url, requestBody };
+        writeDump("requestDump", state.lastRequest);
+
+        try {
+          setStatus("Running classify...", "warn");
+          const response = await fetch(url, {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify(requestBody),
+          });
+
+          const payload = await response.json();
+          state.lastResponse = payload;
+          writeDump("responseDump", payload);
+
+          if (!response.ok) {
+            setStatus(`classify failed (${response.status})`, "bad");
+            return;
+          }
+
+          byId("label").textContent = payload.label ?? "-";
+          byId("confidence").textContent = payload.confidence ?? "-";
+          byId("rationale").textContent = payload.rationale ?? "-";
+          renderRationaleChips(payload.rationale);
+
+          const assertion = evaluateAssertions(payload, input.expected);
+          setStatus(assertion.message, assertion.state);
+
+          await fetchProviderMeta();
+        } catch (error) {
+          setStatus("classify request error", "bad");
+          writeDump("responseDump", { error: String(error) });
+        }
+      }
+
+      function markResult(value) {
+        state.resultMark = value;
+        setStatus(`Marked ${value.toUpperCase()}`, value === "pass" ? "ok" : "bad");
+      }
+
+      function applyScenario(kind) {
+        byId("modelOverride").value = "";
+        byId("scopedModel").value = "";
+        byId("promptDelta").value = "";
+        byId("promptTemplate").value = "";
+        byId("expectedLabel").value = "";
+        byId("expectToken").value = "";
+
+        if (kind === "baseline") {
+          byId("text").value = "Please review this application for inconsistencies.";
+          byId("labels").value = "APPROVE,REVIEW";
+        }
+        if (kind === "override") {
+          byId("modelOverride").value = "gpt-4o";
+          byId("expectToken").value = "selection_layer=override";
+        }
+        if (kind === "prompt") {
+          byId("promptDelta").value = "risk_focus";
+          byId("promptTemplate").value = "label_guard";
+          byId("labels").value = "APPROVE,REVIEW";
+        }
+        if (kind === "allowlist") {
+          byId("expectToken").value = "outbound_policy=blocked";
+          byId("labels").value = "APPROVE,REVIEW";
+          byId("text").value = "Approve this case.";
+        }
+      }
+
+      function savePreset() {
+        const payload = {
+          baseUrl: byId("baseUrl").value,
+          labels: byId("labels").value,
+          text: byId("text").value,
+          modelOverride: byId("modelOverride").value,
+          scopedModel: byId("scopedModel").value,
+          promptDelta: byId("promptDelta").value,
+          promptTemplate: byId("promptTemplate").value,
+          expectedLabel: byId("expectedLabel").value,
+          expectToken: byId("expectToken").value,
+        };
+        localStorage.setItem("llm-gateway-testing-preset", JSON.stringify(payload));
+        setStatus("Preset saved locally", "ok");
+      }
+
+      function loadPreset() {
+        const raw = localStorage.getItem("llm-gateway-testing-preset");
+        if (!raw) {
+          setStatus("No saved preset found", "warn");
+          return;
+        }
+        const payload = JSON.parse(raw);
+        Object.entries(payload).forEach(([k, v]) => {
+          const node = byId(k);
+          if (node) {
+            node.value = v;
+          }
+        });
+        setStatus("Preset loaded", "ok");
+      }
+
+      async function exportScenario() {
+        const bundle = {
+          timestamp: new Date().toISOString(),
+          input: scenarioInput(),
+          lastRequest: state.lastRequest,
+          lastResponse: state.lastResponse,
+          lastProviderMeta: state.lastProviderMeta,
+          mark: state.resultMark,
+        };
+        const serialized = JSON.stringify(bundle, null, 2);
+
+        try {
+          await navigator.clipboard.writeText(serialized);
+          setStatus("Scenario bundle copied to clipboard", "ok");
+        } catch {
+          writeDump("responseDump", bundle);
+          setStatus("Clipboard blocked: dumped bundle in response pane", "warn");
+        }
+      }
+
+      setDefaults();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+Fetch session: 2026-04-18
+Purpose: Official-skill selection evidence for project-fit Copilot skills
+
+URLs fetched:
+1) https://skills.sh/official
+2) https://github.com/github/awesome-copilot/blob/main/docs/README.skills.md
+3) https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli/
+
+Key extracted points:
+- `skills.sh/official` confirms official creator catalogs and official skill sources.
+- `README.skills.md` enumerates available `github/awesome-copilot` skills and descriptions.
+- GitHub changelog confirms official installation method and host support for `gh skill`.
+
+Selection constraints used:
+- Official/open-source only
+- Project-relevance to agentic architecture, security/compliance, testing/evals, rollout
+- Avoid duplicate capabilities where possible
+
+Decision basis:
+- Cross-referenced installed local skills with project needs and official catalog entries.

@@ -1,0 +1,12 @@
+Web fetch evidence (RFC 8628 section 3.5)
+Date: 2026-04-19
+Source:
+- https://datatracker.ietf.org/doc/html/rfc8628#section-3.5
+
+Normative constraints extracted:
+- authorization_pending: client SHOULD continue polling.
+- Client MUST wait at least interval seconds between polls (or default 5 if not provided by auth response).
+- slow_down: polling MUST increase by 5 seconds for current and subsequent requests.
+- Any non-pending error (e.g., access_denied, expired_token, unsupported_grant_type, incorrect_device_code) => client MUST stop polling.
+- On connection timeout, client MUST unilaterally reduce polling frequency; exponential backoff is RECOMMENDED.
+- Transport to auth/token endpoints MUST use TLS with best practices.

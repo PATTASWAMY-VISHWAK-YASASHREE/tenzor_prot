@@ -1,0 +1,20 @@
+# Mermaid Theming + Examples Fetch (2026-04-18)
+
+## URLs fetched
+1. https://mermaid.js.org/config/theming.html
+2. https://mermaid.js.org/syntax/examples.html
+3. https://modern-mermaid.live/?example=microservices
+
+## Key extracted patterns
+- Theme best practice for custom styling:
+  - Use `theme: 'base'` + `themeVariables` for controlled color system
+  - Keep white background and high-contrast text for decks
+- Style controls confirmed:
+  - `lineColor`, `fontFamily`, `fontSize`, flowchart curve tuning
+  - `classDef` for consistent node family styling
+- Example composition guidance:
+  - Larger flowcharts combine mixed shapes + selective styling
+  - Keep one obvious left-to-right story path for presentation slides
+- Applied outcome in repo:
+  - Updated PPT diagram to lane-based template look
+  - Added mixed semantic shapes, color-coded node families, and value callouts

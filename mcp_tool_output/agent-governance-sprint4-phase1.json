@@ -1,0 +1,15 @@
+{
+  "tool": "agent-governance",
+  "applied": true,
+  "patterns_used": [
+    "Policy as configuration",
+    "Endpoint allowlist enforcement",
+    "Append-only audit trail",
+    "Blocked-pattern deny checks"
+  ],
+  "targets": [
+    "services/data_fusion/app/main.py",
+    "services/llm_gateway/app/main.py",
+    "infra/policies/agent-governance/service-endpoints-standard.json"
+  ]
+}

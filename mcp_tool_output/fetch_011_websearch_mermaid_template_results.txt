@@ -1,0 +1,20 @@
+# Mermaid Template Web Search Output (2026-04-18)
+
+## Tool
+- Source: Web search aggregation output (Mermaid template and presentation styling query)
+
+## Query
+- "Mermaid flowchart template presentation style colorful architecture diagram examples"
+
+## Key URLs surfaced
+1. https://www.mermaidonline.live/templates
+2. https://modern-mermaid.live/examples/
+3. https://mermaid.ai/open-source/syntax/architecture.html
+4. https://mermaid.js.org/syntax/flowchart.html
+5. https://github.com/rudolfolah/mermaid-diagram-examples
+
+## Practical takeaways for redesign
+- Use grouped sections/lane style to improve executive readability.
+- Favor concise labels + shape variety over dense technical node details.
+- Prefer architecture/flowchart template composition for PPT-style diagrams.
+- Keep references to official Mermaid syntax docs for compatibility.

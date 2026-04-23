@@ -1,0 +1,18 @@
+Tool: run_in_terminal (online command)
+Command:
+- .\scripts\setup.ps1 -IncludeDev
+
+Result summary:
+- Python executable resolved automatically (Python 3.14 path)
+- `.venv` created successfully
+- Core requirements installed successfully
+- Dev requirements installed successfully
+- Verification script passed (`Core imports OK`, `Foundation verification passed`)
+
+Major installed stack includes:
+- fastapi, uvicorn, pydantic, redis, celery, sqlalchemy, psycopg
+- langchain, langchain-openai, langgraph, openai
+- pytest, ruff, mypy, pre-commit, pip-audit, bandit
+
+Detailed pip output was captured in session resource file:
+- c:\Users\pvish\AppData\Roaming\Code\User\workspaceStorage\736f36bb0127abe79d40b56594ef9998\GitHub.copilot-chat\chat-session-resources\7ae36864-b92e-4ff2-83b7-2dfe5924a0f0\call_HAXJrNuJFe6Y55uTbVkFKi7b__vscode-1776424084829\content.txt
