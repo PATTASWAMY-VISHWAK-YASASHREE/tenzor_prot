@@ -2,7 +2,7 @@
 # Note: some packages may require GPU drivers/CUDA/ffmpeg for best results.
 numpy>=2.1,<3.0
 pandas>=2.2,<3.0
-scikit-learn>=1.5,<2.0
+scikit-learn>=1.8.0,<2.0
 xgboost>=2.1,<3.0
 spacy>=3.8,<4.0
 sentence-transformers>=3.0,<4.0
