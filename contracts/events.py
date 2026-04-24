@@ -20,6 +20,13 @@ class EventType(StrEnum):
     DATA_FUSION_COMPLETE = "DATA_FUSION_COMPLETE"
     LLM_CLASSIFICATION_READY = "LLM_CLASSIFICATION_READY"
     BUREAU_CHECK_COMPLETE = "BUREAU_CHECK_COMPLETE"
+    # New RBI Identity & Financial Inputs
+    PAN_VERIFICATION_COMPLETE = "PAN_VERIFICATION_COMPLETE"
+    AADHAAR_EXTRACTION_COMPLETE = "AADHAAR_EXTRACTION_COMPLETE"
+    FINANCIAL_DATA_READY = "FINANCIAL_DATA_READY"
+    # New RBI Contract Outputs
+    KFS_GENERATED = "KFS_GENERATED"
+    AGREEMENT_SIGNED = "AGREEMENT_SIGNED"
 
 
 class EventEnvelope(BaseModel):
@@ -65,6 +72,10 @@ class OfferGeneratedPayload(BaseModel):
     product_code: str
     eligible_amount: float = Field(ge=0.0)
     interest_rate_pa: float = Field(ge=0.0)
+    processing_fee_inr: float = Field(default=0.0, ge=0.0)
+    apr: float = Field(default=0.0, ge=0.0)
+    emi_inr: float = Field(default=0.0, ge=0.0)
+    kfs_generation_required: bool = True
 
 
 class FraudSignalPayload(BaseModel):
@@ -102,5 +113,42 @@ class LlmClassificationReadyPayload(BaseModel):
 class BureauCheckCompletePayload(BaseModel):
     bureau_provider: str = Field(min_length=1, max_length=32)
     score_band: Literal["THIN_FILE", "SUBPRIME", "NEAR_PRIME", "PRIME", "SUPER_PRIME"]
+    cibil_score: int | None = Field(default=None, ge=300, le=900)
     hit: bool
     response_time_ms: int = Field(ge=0, le=30000)
+
+
+# --- New RBI-Compliant Event Payloads ---
+
+class PanVerificationCompletePayload(BaseModel):
+    pan_number: str = Field(min_length=10, max_length=10)
+    is_valid: bool
+    name_match_score: float = Field(ge=0.0, le=1.0)
+    provider_response_time_ms: int = Field(ge=0)
+
+
+class AadhaarExtractionCompletePayload(BaseModel):
+    is_successful: bool
+    address_match_score: float = Field(ge=0.0, le=1.0)
+    extracted_dob: str | None = None
+    has_photo: bool = False
+
+
+class FinancialDataReadyPayload(BaseModel):
+    source: Literal["ACCOUNT_AGGREGATOR", "PARSED_BANK_STATEMENT", "EPFO", "GSTN"]
+    average_balance_6m: float = Field(ge=0.0)
+    emi_bounces_3m: int = Field(ge=0)
+    salary_credits_3m: int = Field(ge=0)
+
+
+class KfsGeneratedPayload(BaseModel):
+    document_id: UUID
+    s3_url: str
+    generation_time_ms: int = Field(ge=0)
+
+
+class AgreementSignedPayload(BaseModel):
+    document_id: UUID
+    esign_provider: str
+    status: Literal["PENDING", "SIGNED", "REJECTED", "EXPIRED"]
+    signed_s3_url: str | None = None

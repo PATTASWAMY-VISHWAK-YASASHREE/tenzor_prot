@@ -258,6 +258,200 @@
           grid-template-columns: 1fr;
         }
       }
+
+      /* Auth section */
+      .auth-section {
+        border: 1px solid rgba(124, 156, 255, 0.35);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 12px;
+        background: linear-gradient(160deg, rgba(109, 141, 255, 0.08), rgba(0, 0, 0, 0.12));
+        position: relative;
+        overflow: hidden;
+      }
+
+      .auth-section::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(145deg, rgba(124, 156, 255, 0.05), transparent);
+        pointer-events: none;
+      }
+
+      .auth-section h3 {
+        margin: 0 0 10px;
+        font-size: 0.92rem;
+        color: #dce7ff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .auth-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .auth-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .auth-badge.not-auth {
+        background: rgba(248, 113, 113, 0.15);
+        border: 1px solid rgba(248, 113, 113, 0.4);
+        color: #f87171;
+      }
+
+      .auth-badge.polling {
+        background: rgba(251, 191, 36, 0.15);
+        border: 1px solid rgba(251, 191, 36, 0.4);
+        color: #fbbf24;
+      }
+
+      .auth-badge.authed {
+        background: rgba(53, 211, 153, 0.15);
+        border: 1px solid rgba(53, 211, 153, 0.4);
+        color: #35d399;
+      }
+
+      .auth-badge .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .auth-badge.not-auth .dot { background: #f87171; }
+      .auth-badge.polling .dot { background: #fbbf24; animation: pulse-dot 1.4s ease-in-out infinite; }
+      .auth-badge.authed .dot { background: #35d399; }
+
+      @keyframes pulse-dot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.7); }
+      }
+
+      .github-btn {
+        background: linear-gradient(140deg, #24292e, #1b1f23);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        border-radius: 12px;
+        padding: 9px 16px;
+        font-size: 0.86rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .github-btn:hover {
+        transform: translateY(-1px) scale(1.015);
+        background: linear-gradient(140deg, #2d3338, #22272b);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .github-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .github-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+
+      .user-code-display {
+        display: none;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(124, 156, 255, 0.3);
+        border-radius: 12px;
+        padding: 14px;
+        margin-top: 10px;
+        text-align: center;
+        animation: fadeSlideIn 0.35s ease;
+      }
+
+      @keyframes fadeSlideIn {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .user-code-display .code-value {
+        font-family: 'Cascadia Code', 'Consolas', monospace;
+        font-size: 1.8rem;
+        letter-spacing: 6px;
+        color: #fff;
+        background: linear-gradient(140deg, rgba(109, 141, 255, 0.15), rgba(53, 211, 153, 0.1));
+        border: 1px solid rgba(124, 156, 255, 0.25);
+        border-radius: 10px;
+        padding: 10px 20px;
+        display: inline-block;
+        margin: 8px 0;
+        user-select: all;
+      }
+
+      .user-code-display .hint {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .user-code-display .hint a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .user-code-display .hint a:hover {
+        text-decoration: underline;
+      }
+
+      .copy-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--muted);
+        border-radius: 8px;
+        padding: 4px 10px;
+        font-size: 0.74rem;
+        cursor: pointer;
+        margin-left: 8px;
+        transition: all 0.2s;
+      }
+
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+        color: var(--text);
+      }
+
+      .logout-btn {
+        background: rgba(248, 113, 113, 0.12);
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        color: #f87171;
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .logout-btn:hover {
+        background: rgba(248, 113, 113, 0.22);
+      }
+
+      .auth-ttl {
+        font-size: 0.74rem;
+        color: var(--muted);
+        margin-left: 4px;
+      }
     </style>
   </head>
   <body>
@@ -272,6 +466,36 @@
       <main class="grid">
         <section class="panel" aria-label="Configuration panel">
           <h2>Scenario Builder</h2>
+
+          <div class="auth-section" id="authSection">
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              GitHub Copilot Auth
+              <span class="auth-badge not-auth" id="authBadge">
+                <span class="dot"></span>
+                <span id="authBadgeText">Not authenticated</span>
+              </span>
+              <span class="auth-ttl" id="authTtl"></span>
+            </h3>
+
+            <div class="auth-row" id="authActions">
+              <button type="button" class="github-btn" id="githubSignInBtn" onclick="startAuth()">
+                <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                Sign in with GitHub
+              </button>
+              <button type="button" class="logout-btn" id="logoutBtn" onclick="doLogout()" style="display:none;">Logout</button>
+            </div>
+
+            <div class="user-code-display" id="userCodeDisplay">
+              <div class="hint">Enter this code at GitHub:</div>
+              <div class="code-value" id="userCodeValue">----</div>
+              <button type="button" class="copy-btn" onclick="copyUserCode()">📋 Copy code</button>
+              <div class="hint" style="margin-top: 8px;">
+                Open <a id="verificationLink" href="https://github.com/login/device" target="_blank" rel="noopener">github.com/login/device</a> → paste the code → authorize
+              </div>
+              <div class="hint" style="margin-top: 6px; font-size: 0.72rem;" id="pollStatus">Waiting for authorization...</div>
+            </div>
+          </div>
 
           <div class="group">
             <h3>Connection</h3>
@@ -674,6 +898,198 @@
       }
 
       setDefaults();
+
+      // ---- Auth state machine ----
+      const authState = {
+        deviceCode: null,
+        userCode: null,
+        interval: 5,
+        pollTimer: null,
+        statusTimer: null,
+      };
+
+      async function checkAuthStatus() {
+        // Don't override polling state with a "not authenticated" response
+        if (authState.deviceCode) return;
+        try {
+          const resp = await fetch(baseUrl() + '/v1/auth/status');
+          const data = await resp.json();
+          updateAuthUI(data);
+        } catch { /* silent */ }
+      }
+
+      function updateAuthUI(data) {
+        const badge = byId('authBadge');
+        const badgeText = byId('authBadgeText');
+        const ttlSpan = byId('authTtl');
+        const signInBtn = byId('githubSignInBtn');
+        const logoutBtn = byId('logoutBtn');
+
+        if (data.is_authenticated) {
+          badge.className = 'auth-badge authed';
+          badgeText.textContent = 'Authenticated';
+          signInBtn.style.display = 'none';
+          logoutBtn.style.display = 'inline-flex';
+          byId('userCodeDisplay').style.display = 'none';
+
+          if (data.ttl_seconds != null) {
+            const mins = Math.floor(data.ttl_seconds / 60);
+            ttlSpan.textContent = `(${mins}m remaining)`;
+          } else {
+            ttlSpan.textContent = '';
+          }
+
+          // Stop polling if it was running
+          if (authState.pollTimer) {
+            clearTimeout(authState.pollTimer);
+            authState.pollTimer = null;
+          }
+        } else {
+          badge.className = 'auth-badge not-auth';
+          badgeText.textContent = 'Not authenticated';
+          signInBtn.style.display = 'inline-flex';
+          signInBtn.disabled = false;
+          logoutBtn.style.display = 'none';
+          ttlSpan.textContent = '';
+        }
+      }
+
+      async function startAuth() {
+        const btn = byId('githubSignInBtn');
+        btn.disabled = true;
+        btn.textContent = 'Starting...';
+
+        try {
+          const resp = await fetch(baseUrl() + '/v1/auth/device-flow/start', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+          });
+
+          if (!resp.ok) {
+            const err = await resp.json();
+            setStatus('Auth start failed: ' + (err.detail || resp.status), 'bad');
+            btn.disabled = false;
+            btn.innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Sign in with GitHub';
+            return;
+          }
+
+          const data = await resp.json();
+          authState.deviceCode = data.device_code;
+          authState.userCode = data.user_code;
+          authState.interval = data.interval || 5;
+
+          // Show the user code display
+          const display = byId('userCodeDisplay');
+          display.style.display = 'block';
+          byId('userCodeValue').textContent = data.user_code;
+          byId('verificationLink').href = data.verification_uri;
+          byId('pollStatus').textContent = 'Waiting for authorization...';
+
+          // Update badge to polling
+          const badge = byId('authBadge');
+          badge.className = 'auth-badge polling';
+          byId('authBadgeText').textContent = 'Awaiting authorization';
+
+          btn.style.display = 'none';
+
+          // Start polling
+          schedulePoll();
+          setStatus('Device flow started — enter code at GitHub', 'warn');
+
+        } catch (error) {
+          setStatus('Auth start error: ' + error, 'bad');
+          btn.disabled = false;
+          btn.innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Sign in with GitHub';
+        }
+      }
+
+      function schedulePoll() {
+        if (authState.pollTimer) clearTimeout(authState.pollTimer);
+        authState.pollTimer = setTimeout(pollAuth, authState.interval * 1000);
+      }
+
+      async function pollAuth() {
+        if (!authState.deviceCode) return;
+
+        try {
+          const resp = await fetch(baseUrl() + '/v1/auth/device-flow/poll', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              device_code: authState.deviceCode,
+              interval: authState.interval,
+            }),
+          });
+
+          const data = await resp.json();
+
+          if (data.completed) {
+            if (data.copilot_token_set) {
+              // Success!
+              setStatus('✅ Authenticated! Copilot token active.', 'ok');
+              byId('userCodeDisplay').style.display = 'none';
+              checkAuthStatus();
+            } else {
+              setStatus('GitHub auth OK but Copilot token exchange failed: ' + (data.error || ''), 'bad');
+              resetAuthUI();
+            }
+            return;
+          }
+
+          if (data.continue_polling) {
+            authState.interval = data.next_interval_seconds;
+            byId('pollStatus').textContent = `Polling... (next in ${data.next_interval_seconds}s)`;
+            schedulePoll();
+          } else {
+            // Terminal error
+            setStatus('Auth failed: ' + (data.error || 'unknown'), 'bad');
+            resetAuthUI();
+          }
+
+        } catch (error) {
+          byId('pollStatus').textContent = 'Poll error, retrying...';
+          schedulePoll();
+        }
+      }
+
+      async function doLogout() {
+        try {
+          await fetch(baseUrl() + '/v1/auth/logout', { method: 'POST' });
+          setStatus('Logged out', 'warn');
+        } catch { /* silent */ }
+        resetAuthUI();
+      }
+
+      function resetAuthUI() {
+        authState.deviceCode = null;
+        authState.userCode = null;
+        if (authState.pollTimer) {
+          clearTimeout(authState.pollTimer);
+          authState.pollTimer = null;
+        }
+        const badge = byId('authBadge');
+        badge.className = 'auth-badge not-auth';
+        byId('authBadgeText').textContent = 'Not authenticated';
+        byId('authTtl').textContent = '';
+        byId('githubSignInBtn').style.display = 'inline-flex';
+        byId('githubSignInBtn').disabled = false;
+        byId('githubSignInBtn').innerHTML = '<svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Sign in with GitHub';
+        byId('logoutBtn').style.display = 'none';
+        byId('userCodeDisplay').style.display = 'none';
+      }
+
+      async function copyUserCode() {
+        try {
+          await navigator.clipboard.writeText(authState.userCode || '');
+          setStatus('User code copied!', 'ok');
+        } catch {
+          setStatus('Copy failed — select the code manually', 'warn');
+        }
+      }
+
+      // Check auth on load and periodically
+      checkAuthStatus();
+      authState.statusTimer = setInterval(checkAuthStatus, 30000);
     </script>
   </body>
 </html>

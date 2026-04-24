@@ -8,7 +8,8 @@
     "offer.get",
     "consent.capture",
     "data_fusion.aggregate",
-    "llm_gateway.classify"
+    "llm_gateway.classify",
+    "kyc.verify_pan"
   ],
   "blocked_patterns": [
     "(?i)(api[_-]?key|secret|password)\\s*[:=]",

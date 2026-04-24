@@ -6,12 +6,22 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 
+from contracts.events import EventType, PanVerificationCompletePayload
 from services.common import (
     AuditTrail,
     enforce_request_policy,
     load_policy,
     payload_to_text,
     require_internal_api_key,
+)
+from services.integrations.setu import SetuClientError, verify_pan
+from services.llm_gateway.app.auth.device_flow_service import (
+    get_auth_status,
+    poll_for_github_token,
+    start_device_flow,
+)
+from services.llm_gateway.app.auth.device_flow_service import (
+    logout as auth_logout,
 )
 from services.llm_gateway.app.prompts import (
     PROMPT_DELTAS,
@@ -64,6 +74,10 @@ _AUDIT_TRAIL = AuditTrail()
 class LlmClassifyRequest(BaseModel):
     text: str = Field(min_length=1, max_length=16_384)
     labels: list[str] = Field(default_factory=lambda: ["APPROVE", "REVIEW"], max_length=50)
+
+
+class PanVerificationRequest(BaseModel):
+    pan_number: str = Field(min_length=10, max_length=10)
 
 
 class LlmClassifyResponse(BaseModel):
@@ -341,6 +355,93 @@ def favicon() -> Response:
     return Response(status_code=204)
 
 
+# ---------------------------------------------------------------------------
+# Auth endpoints — GitHub Device Flow + Copilot token exchange
+# ---------------------------------------------------------------------------
+
+
+class DeviceFlowStartResponse(BaseModel):
+    device_code: str
+    user_code: str
+    verification_uri: str
+    interval: int
+    expires_in: int
+
+
+class DeviceFlowPollRequest(BaseModel):
+    device_code: str
+    interval: int = 5
+
+
+class DeviceFlowPollResponse(BaseModel):
+    completed: bool
+    copilot_token_set: bool = False
+    error: str | None = None
+    continue_polling: bool = False
+    next_interval_seconds: int = 5
+
+
+class AuthStatusResponse(BaseModel):
+    is_authenticated: bool
+    token_source: str | None = None
+    ttl_seconds: int | None = None
+    api_base_url: str | None = None
+
+
+@app.post("/v1/auth/device-flow/start")
+async def auth_device_flow_start() -> DeviceFlowStartResponse:
+    try:
+        result = await start_device_flow()
+        return DeviceFlowStartResponse(
+            device_code=result.device_code,
+            user_code=result.user_code,
+            verification_uri=result.verification_uri,
+            interval=result.interval,
+            expires_in=result.expires_in,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"github_device_flow_error: {exc}",
+        ) from exc
+
+
+@app.post("/v1/auth/device-flow/poll")
+async def auth_device_flow_poll(
+    body: DeviceFlowPollRequest,
+) -> DeviceFlowPollResponse:
+    result = await poll_for_github_token(
+        device_code=body.device_code,
+        interval=body.interval,
+    )
+    return DeviceFlowPollResponse(
+        completed=result.completed,
+        copilot_token_set=result.copilot_token is not None,
+        error=result.error,
+        continue_polling=result.continue_polling,
+        next_interval_seconds=result.next_interval_seconds,
+    )
+
+
+@app.get("/v1/auth/status")
+def auth_status() -> AuthStatusResponse:
+    status = get_auth_status()
+    return AuthStatusResponse(
+        is_authenticated=status.is_authenticated,
+        token_source=status.token_source,
+        ttl_seconds=status.ttl_seconds,
+        api_base_url=status.api_base_url,
+    )
+
+
+@app.post("/v1/auth/logout")
+def auth_do_logout() -> dict[str, str]:
+    auth_logout()
+    return {"status": "logged_out"}
+
+
 @app.get(
     "/ui/llm-testing-console",
     response_class=HTMLResponse,
@@ -473,3 +574,25 @@ def classify_text(
         confidence=provider_result.confidence,
         rationale=rationale,
     )
+
+
+@app.post(
+    "/v1/kyc/pan/verify",
+    responses={400: {"description": "Invalid PAN or API Failure"}},
+)
+async def kyc_verify_pan(
+    request: PanVerificationRequest,
+    _: Annotated[None, Depends(require_llm_gateway_access)],
+) -> PanVerificationCompletePayload:
+    enforce_request_policy(
+        policy=_POLICY,
+        endpoint_name="kyc.verify_pan",
+        content=payload_to_text(request.model_dump()),
+        service="llm_gateway",
+        audit_trail=_AUDIT_TRAIL,
+    )
+    try:
+        payload = await verify_pan(request.pan_number)
+        return payload
+    except SetuClientError as e:
+        raise HTTPException(status_code=400, detail=str(e))
